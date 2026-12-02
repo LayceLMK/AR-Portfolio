@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/stat.h>
-#include "lock.h"
+#include "td5_lock.h"
 
 int main(void) {
     // Créer templock1 : rw-r--r--
