@@ -32,7 +32,9 @@ window.COURS_DATA = {
             icone: "bx-terminal",
             examen: "2026-12-03",
             ressources: [
-                { titre: "Révisions Prog Système — cours, TD 1 à 8, Mini-GLIBC, man et QCM", url: "revisions/prog-systeme.html", type: "interactif", date: "2026-11-21" }
+                { titre: "Révisions Prog Système — sujet TP 1 Mini-GLIBC corrigé, cours, TD 1 à 8, man et QCM", url: "revisions/prog-systeme.html", type: "interactif", date: "2026-12-02" },
+                { titre: "Code du TP 1 Mini-GLIBC (mini_lib complète et programmes d'essai)", url: "https://github.com/LayceLMK/AR-Portfolio/tree/main/revisions/prog-systeme/tp1-mini-lib", type: "td", date: "2026-12-02" },
+                { titre: "Codes commentés des TD 1 à 8", url: "https://github.com/LayceLMK/AR-Portfolio/tree/main/revisions/prog-systeme/td", type: "td", date: "2026-12-02" }
             ]
         },
         {

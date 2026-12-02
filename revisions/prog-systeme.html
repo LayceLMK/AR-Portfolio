@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <meta name="theme-color" content="#070b16">
-<meta name="description" content="Cours, TD 1 à 8, Mini-GLIBC, man, antisèche et QCM chronométré.">
+<meta name="description" content="Sujet TP 1 Mini-GLIBC corrigé, cours, TD 1 à 8, man, antisèche et QCM chronométré.">
 <meta property="og:title" content="Révisions Programmation Système — Rohan Alamelou">
-<meta property="og:description" content="Cours, TD 1 à 8, Mini-GLIBC, man, antisèche et QCM chronométré.">
+<meta property="og:description" content="Sujet TP 1 Mini-GLIBC corrigé, cours, TD 1 à 8, man, antisèche et QCM chronométré.">
 <meta property="og:image" content="https://laycelmk.github.io/AR-Portfolio/assets/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -240,6 +240,12 @@ nav.side { height: 100vh; }
   </div>
   <ol>
     <li><a href="#accueil"><span class="n">⌂</span>Accueil et plan</a></li>
+    <li class="navsep">Sujet de demain · TP 1</li>
+    <li><a href="#tp-jourj" data-ch="tp-jourj"><span class="n">J</span>Checklist du jour J</a></li>
+    <li><a href="#tp-mem" data-ch="tp-mem"><span class="n">P1</span>Mémoire</a></li>
+    <li><a href="#tp-str" data-ch="tp-str"><span class="n">P2</span>Affichage et chaînes</a></li>
+    <li><a href="#tp-io" data-ch="tp-io"><span class="n">P3</span>Fichiers</a></li>
+    <li><a href="#tp-readme" data-ch="tp-readme"><span class="n">R</span>Réponses du README</a></li>
     <li class="navsep">Cours + TD</li>
     <li><a href="#man" data-ch="man"><span class="n">00</span>Savoir utiliser man</a></li>
     <li><a href="#ch1" data-ch="ch1"><span class="n">01</span>Appels système, erreurs, env.</a></li>
@@ -250,7 +256,6 @@ nav.side { height: 100vh; }
     <li><a href="#ch6" data-ch="ch6"><span class="n">06</span>fork et wait</a></li>
     <li><a href="#ch7" data-ch="ch7"><span class="n">07</span>Orphelins, zombies, exec</a></li>
     <li><a href="#ch8" data-ch="ch8"><span class="n">08</span>Mini-shell et dup2</a></li>
-    <li><a href="#ch9" data-ch="ch9"><span class="n">09</span>TP Mini-GLIBC</a></li>
     <li class="navsep">S'entraîner</li>
     <li><a href="#memo"><span class="n">≡</span>Antisèche des fonctions</a></li>
     <li><a href="#pieges"><span class="n">!</span>Pièges classiques</a></li>
@@ -262,11 +267,22 @@ nav.side { height: 100vh; }
 <div class="page" id="accueil">
 <header style="display:flex;flex-direction:column;gap:10px">
   <h1>Programmation Système&nbsp;: <em>tout pour le 3 décembre</em></h1>
-  <p class="lead">Évaluation individuelle : un QCM + savoir trouver la bonne info dans <code>man</code>. Ce site reprend les 8 TD et le TP Mini-GLIBC en une page par chapitre, avec pour chacun les pages man où chercher, plus une page dédiée à man et un QCM blanc chronométré. Coche un chapitre quand tu sais réécrire son code et retrouver ses infos dans man sans aide.</p>
+  <p class="lead">Évaluation individuelle sur le sujet TP 1 Mini-GLIBC, avec QCM et usage de <code>man</code>. Commence par les pages « Sujet de demain » : le sujet exact, corrigé exercice par exercice et testé. Le reste du site reprend les 8 TD, man et le QCM.</p>
 </header>
 
 <section class="chap" id="pages-list">
-  <div class="chap-head"><h2>Les pages</h2><span class="src">clique pour ouvrir</span></div>
+  <div class="chap-head"><h2>Sujet de demain : TP 1 Mini-GLIBC</h2><span class="src">le sujet exact, corrigé et testé</span></div>
+  <div class="cards">
+    <a class="card" href="#tp-jourj" data-ch="tp-jourj"><span class="n">J</span><b>Checklist du jour J</b><span class="d">barème, commandes, erreurs de compilation, 10 pièges</span></a>
+    <a class="card" href="#tp-mem" data-ch="tp-mem"><span class="n">P1 · ex. 1-12 · 5 pts</span><b>Mémoire</b><span class="d">sbrk, fiche + zone, first fit, dépassements</span></a>
+    <a class="card" href="#tp-str" data-ch="tp-str"><span class="n">P2 · ex. 13-22 · 5 pts</span><b>Affichage et chaînes</b><span class="d">tampon, scanf, strlcpy, itoa/atoi, perror</span></a>
+    <a class="card" href="#tp-io" data-ch="tp-io"><span class="n">P3 · ex. 23-33 · 5 pts</span><b>Fichiers</b><span class="d">MYFILE, fread/fwrite, fclose, getline, mode b</span></a>
+    <a class="card" href="#tp-readme" data-ch="tp-readme"><span class="n">R · 2 pts</span><b>Réponses du README</b><span class="d">les réponses à toutes les questions du sujet</span></a>
+  </div>
+</section>
+
+<section class="chap">
+  <div class="chap-head"><h2>Cours, TD et entraînement</h2><span class="src">clique pour ouvrir</span></div>
   <div class="cards">
     <a class="card" href="#man" data-ch="man"><span class="n">00</span><b>Savoir utiliser man</b><span class="d">Sections, rubriques, navigation, où chercher, 14 défis</span></a>
     <a class="card" href="#ch1" data-ch="ch1"><span class="n">01 · TD 1</span><b>Appels système, erreurs, env.</b><span class="d">errno, perror, environ, getenv, getpwnam</span></a>
@@ -277,7 +293,6 @@ nav.side { height: 100vh; }
     <a class="card" href="#ch6" data-ch="ch6"><span class="n">06 · TD 6</span><b>fork et wait</b><span class="d">PID, code de retour, offset partagé</span></a>
     <a class="card" href="#ch7" data-ch="ch7"><span class="n">07 · TD 7</span><b>Orphelins, zombies, exec</b><span class="d">famille exec, mini-shell</span></a>
     <a class="card" href="#ch8" data-ch="ch8"><span class="n">08 · TD 8</span><b>Mini-shell et dup2</b><span class="d">redirections &gt;, &gt;&gt;, 2&gt;</span></a>
-    <a class="card" href="#ch9" data-ch="ch9"><span class="n">09 · TP</span><b>Mini-GLIBC</b><span class="d">sbrk, tampons, MYFILE, commandes</span></a>
     <a class="card" href="#memo"><span class="n">≡</span><b>Antisèche</b><span class="d">tous les prototypes et retours</span></a>
     <a class="card" href="#pieges"><span class="n">!</span><b>Pièges classiques</b><span class="d">ce qui fait perdre des points</span></a>
     <a class="card" href="#quiz"><span class="n">?</span><b>QCM</b><span class="d">entraînement et QCM blanc chronométré</span></a>
@@ -290,6 +305,1281 @@ nav.side { height: 100vh; }
   <div class="callout tip"><b class="t">La méthode qui marche</b><p>Chaque jour : lis le chapitre, puis fais ses exercices avec <b>man ouvert à côté</b> au lieu de cette page, comme le jour de l'examen. Termine par le QCM filtré sur le chapitre. Les deux derniers jours, passe le QCM blanc chronométré.</p></div>
 </section>
 </div>
+
+<!-- ============ TP JOUR J ============ -->
+<section class="chap page-sec" id="tp-jourj">
+  <div class="chap-head">
+    <span class="tag">Sujet du 3 décembre · TP 1 Mini-GLIBC</span>
+    <h2>Demain : la checklist</h2>
+    <span class="src">barème sur 20</span>
+  </div>
+  <p>Le sujet te fait réécrire <code>calloc</code>, <code>free</code>, <code>printf</code>, <code>strlen</code>, <code>fopen</code>, <code>fread</code>… en n'utilisant <b>que</b> les appels système <code>sbrk</code>, <code>write</code>, <code>read</code>, <code>open</code>, <code>close</code>, <code>lseek</code> et <code>_exit</code>. Tout le code des 3 pages suivantes a été compilé avec les options du sujet (<code>-Wall -Wextra -Werror</code>), passé à <code>-fsanitize=address,undefined</code> sans erreur, et donne exactement les affichages annoncés dans le sujet.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Partie</th><th>Exercices</th><th>Points</th><th>Page</th></tr></thead>
+    <tbody>
+      <tr><td>Mémoire</td><td class="num">1 à 12</td><td class="num">5</td><td><a href="#tp-mem">Partie 1</a></td></tr>
+      <tr><td>Affichage et chaînes</td><td class="num">13 à 22</td><td class="num">5</td><td><a href="#tp-str">Partie 2</a></td></tr>
+      <tr><td>Fichiers</td><td class="num">23 à 33</td><td class="num">5</td><td><a href="#tp-io">Partie 3</a></td></tr>
+      <tr><td>Gestion des erreurs et cas limites</td><td>partout</td><td class="num">3</td><td>vérifier chaque retour</td></tr>
+      <tr><td>Réponses aux questions (README.txt)</td><td>partout</td><td class="num">2</td><td><a href="#tp-readme">Réponses</a></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout trap"><b class="t">La règle d'or du barème</b><p>« Un programme qui ne compile pas, ou qui plante, est fortement pénalisé : mieux vaut rendre moins de fonctions, mais qui marchent. » Après chaque fonction : <code>make test-lib</code>. Si tu bloques sur une fonction, laisse le squelette qui compile et passe à la suivante.</p></div>
+  <h3>Les commandes à connaître par cœur</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Commande</th><th>À quoi elle sert</th></tr></thead>
+    <tbody>
+      <tr><td><code>make essai</code></td><td>compile ta bibliothèque avec <code>tests/main.c</code> et le lance</td></tr>
+      <tr><td><code>make test-lib</code></td><td>lance le test fourni : traite les <code>[ECHEC]</code> <b>dans l'ordre</b>, du premier au dernier</td></tr>
+      <tr><td><code>strace -e trace=write ./prog &gt; /dev/null</code></td><td>compter les <code>write</code> (exos 16, 28)</td></tr>
+      <tr><td><code>strace -e trace=read ./essai</code></td><td>vérifier le <code>read</code> de 2048 (exo 25)</td></tr>
+      <tr><td><code>strace -e trace=brk ./essai</code></td><td>voir les demandes de mémoire (exo 10)</td></tr>
+      <tr><td><code>grep -nE "malloc|printf|strlen|strcpy|fopen|&lt;stdio.h&gt;|&lt;string.h&gt;" src/mini_lib/*.c | grep -v mini_</code></td><td>ne doit <b>rien</b> afficher (exo 33)</td></tr>
+      <tr><td><code>errno 9</code> ou <code>man 3 errno</code></td><td>nom d'un numéro d'erreur (9 = EBADF, 2 = ENOENT, 12 = ENOMEM, 22 = EINVAL)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Les erreurs de compilation que tu vas croiser (le moindre warning bloque)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Message</th><th>Correction</th></tr></thead>
+    <tbody>
+      <tr><td><code>unused parameter 'size_element'</code></td><td>normal sur un squelette vide ; une fois le vrai code écrit, supprime la ligne <code>(void)size_element;</code></td></tr>
+      <tr><td><code>implicit declaration of function 'sbrk'</code></td><td><code>#include &lt;unistd.h&gt;</code></td></tr>
+      <tr><td><code>unknown type name 'intptr_t'</code> / <code>'SIZE_MAX' undeclared</code></td><td><code>#include &lt;stdint.h&gt;</code></td></tr>
+      <tr><td><code>'errno' undeclared</code> / <code>'ENOMEM' undeclared</code></td><td><code>#include &lt;errno.h&gt;</code></td></tr>
+      <tr><td><code>'O_RDONLY' undeclared</code></td><td><code>#include &lt;fcntl.h&gt;</code></td></tr>
+      <tr><td><code>'LONG_MAX' undeclared</code></td><td><code>#include &lt;limits.h&gt;</code></td></tr>
+      <tr><td><code>comparison of integer expressions of different signedness</code></td><td>tu compares un <code>size_t</code> et un <code>ssize_t</code>/<code>int</code> : convertis, ex. <code>(size_t)(file-&gt;lus - file-&gt;ind_read)</code></td></tr>
+      <tr><td><code>pointer of type 'void *' used in arithmetic</code></td><td>passe par <code>(char *)p + n</code> ou <code>(unsigned char *)buffer + fait</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Les 11 pièges qui coûtent des points</h3>
+  <ol class="steps">
+    <li><span><code>sbrk</code> échoue avec <code>(void *)-1</code>, <b>pas</b> <code>NULL</code>.</span></li>
+    <li><span>Après l'échec de <code>sbrk</code> : <code>errno = ENOMEM;</code> puis <code>return NULL;</code>.</span></li>
+    <li><span>Remplir de zéros <code>e-&gt;zone</code>, pas <code>p</code> (sinon tu effaces la fiche).</span></li>
+    <li><span>Retourner <code>e-&gt;zone</code>, pas <code>p</code>.</span></li>
+    <li><span>Tester le dépassement <b>avant</b> de multiplier : <code>number_element &gt; SIZE_MAX / size_element</code>.</span></li>
+    <li><span><code>mini_scanf</code> lit au plus <code>size_buffer - 1</code> octets puis met <code>buffer[n] = '\0'</code>.</span></li>
+    <li><span><code>mini_perror</code> : <code>int e = errno;</code> en <b>première</b> ligne, écriture directe sur le descripteur 2 (pas de tampon).</span></li>
+    <li><span><code>mini_fopen</code> : si <code>open</code> échoue, ne touche pas à <code>errno</code> ; si <code>mini_calloc</code> échoue, <code>close(fd)</code> avant <code>return NULL</code>.</span></li>
+    <li><span>Mode <code>'b'</code> = <code>O_RDWR</code> seul (pas de <code>O_CREAT</code> dans ce sujet).</span></li>
+    <li><span><code>mini_exit</code> vide stdout <b>puis</b> tous les fichiers <b>puis</b> appelle <code>_exit</code>.</span></li>
+    <li><span>Dans <code>tests/main.c</code>, si tu utilises le vrai <code>printf</code> puis <code>mini_exit</code>, fais <code>fflush(stdout);</code> juste avant : <code>_exit</code> ne vide pas le tampon de <code>printf</code>. Dans un terminal ça passe, mais redirigé (<code>| cat</code>, fichier, correcteur automatique) tout disparaît. Vérifié en testant.</span></li>
+  </ol>
+  <h3>Les pages man qui te servent pendant le TP</h3>
+  <div class="manref"><code>man 2 sbrk</code> <code>man 2 write</code> <code>man 2 read</code> <code>man 2 open</code> <code>man 2 close</code> <code>man 2 lseek</code> <code>man 2 _exit</code> <code>man 3 exit</code> <code>man 3 errno</code> <code>man 3 strstr</code> <code>man 3 strcmp</code></div>
+  <label class="check" style="align-self:flex-start"><input type="checkbox" data-done="tp-jourj"> J'ai relu la checklist</label>
+</section>
+
+<!-- ============ TP MEMOIRE ============ -->
+<section class="chap page-sec" id="tp-mem">
+  <div class="chap-head">
+    <span class="tag">Sujet · exercices 1 à 12 · 5 points</span>
+    <h2>Partie 1 : la mémoire (mini_calloc, mini_free)</h2>
+    <label class="check"><input type="checkbox" data-done="tp-mem"> Je maîtrise</label>
+  </div>
+  <div class="manref"><b>Dans man :</b> <code>man 2 sbrk</code> <code>man 3 errno</code> <code>man 2 _exit</code> <code>man 3 exit</code></div>
+
+  <h3>Exercice 2 · comprendre sbrk</h3>
+  <p><code>sbrk(100)</code> repousse la fin du tas de 100 octets et retourne l'<b>ancienne</b> fin : c'est l'adresse où commencent tes 100 nouveaux octets. <code>sbrk(0)</code> ne réserve rien et donne juste la fin actuelle. En cas d'échec : <code>(void *)-1</code>, qui s'affiche <code>0xffffffffffffffff</code>.</p>
+
+  <h3>Exercices 3 et 4 · première version, puis les zéros</h3>
+  <div class="code"><div class="code-bar"><span>mini_memory.c · version de l'exercice 3</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 3 : PREMIÈRE version (sans fiche, sans zéros) pour comprendre */
+void *mini_calloc(size_t size_element, size_t number_element)
+{
+    size_t taille = size_element * number_element;   /* 1. la taille   */
+    void *p = sbrk((intptr_t)taille);                 /* 2. demander    */
+    if (p == (void *)-1) {                            /* 3. échec ?     */
+        errno = ENOMEM;                               /*    la cause    */
+        return NULL;
+    }
+    return p;                                         /* 4. c'est à toi */
+}</code></pre></div>
+  <p>Exercice 4 : on écrit <code>mini_memset</code> (dans <code>mini_string.c</code>), puis on l'appelle juste avant le <code>return</code> : <code>mini_memset(p, 0, taille);</code>. On voit la zone comme des octets avec un <code>unsigned char *</code>, car on ne peut rien écrire à travers un <code>void *</code>.</p>
+  <div class="code"><div class="code-bar"><span>mini_string.c · mini_memset</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 4 : écrire c dans les n premiers octets de dst */
+void *mini_memset(void *dst, int c, size_t n)
+{
+    unsigned char *d = dst;                  /* la zone vue comme des octets */
+    for (size_t i = 0; i &lt; n; i++)
+        d[i] = (unsigned char)c;
+    return dst;
+}</code></pre></div>
+
+  <h3>Exercices 6 et 7 · la fiche et le registre</h3>
+  <p>Pour pouvoir réutiliser une zone libérée, il faut se souvenir de chaque zone donnée. Chaque zone a une « fiche » (une structure), et les fiches forment une <b>liste chaînée</b> : chacune contient l'adresse de la suivante, la dernière contient <code>NULL</code>.</p>
+  <div class="code"><div class="code-bar"><span>mini_memory.c · en haut du fichier</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 6 : la "fiche" d'une zone donnée à l'utilisateur */
+struct malloc_element {
+    void *zone;                          /* adresse donnée à l'utilisateur   */
+    size_t size;                         /* taille de la zone, en octets     */
+    int status;                          /* 0 = libre, 1 = utilisée          */
+    struct malloc_element *next_malloc;  /* fiche suivante (NULL = fin)      */
+};
+
+/* Ex. 7 : début de la liste des fiches (vide au départ) */
+static struct malloc_element *malloc_list = NULL;</code></pre></div>
+  <p><b>Le problème</b> : la fiche occupe de la mémoire, mais <code>malloc</code> est interdit. <b>La solution</b> : un seul <code>sbrk</code> pour la fiche <b>et</b> la zone, l'une derrière l'autre.</p>
+<pre class="tree">  p (retourné par sbrk)          e-&gt;zone = (char *)p + taille de la fiche
+  ↓                              ↓
+  [ fiche : zone, size, status, next ][ zone de l'utilisateur ............ ]
+  &lt;----- 32 octets sur ta machine ----&gt;&lt;----------- taille --------------&gt;</pre>
+  <p>Pourquoi <code>(char *)p</code> ? On ne peut pas faire de calcul sur un <code>void *</code>. Un <code>char</code> fait 1 octet, donc <code>(char *)p + 32</code> avance de 32 octets exactement.</p>
+
+  <h3>Exercices 8 à 11 · la version finale de mini_calloc et mini_free</h3>
+  <ol class="steps">
+    <li><span><b>Ex. 11</b> : refuser 0 élément, puis refuser si la multiplication déborde (test par division, qui ne déborde jamais).</span></li>
+    <li><span><b>Ex. 9</b> : parcourir les fiches ; la première libre (<code>status == 0</code>) et assez grande (<code>size &gt;= taille</code>) est remise à zéro et redonnée, sans <code>sbrk</code> (« first fit »).</span></li>
+    <li><span><b>Ex. 7</b> : sinon, un <code>sbrk</code> de fiche + zone, tester <code>(void *)-1</code>, remplir la fiche, mettre la zone à zéro.</span></li>
+    <li><span><b>Ex. 7.4</b> : accrocher la fiche à la fin de la liste (2 cas : liste vide ou non).</span></li>
+  </ol>
+  <div class="code"><div class="code-bar"><span>mini_memory.c · arrondi (facultatif, ex. 11.4)</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 11.4 (facultatif) : arrondir n au multiple de 16 supérieur.
+   Retourne 0 si l'arrondi dépasserait SIZE_MAX. */
+static size_t arrondi(size_t n)
+{
+    if (n &gt; SIZE_MAX - 15)
+        return 0;
+    return (n + 15) / 16 * 16;           /* ex : 100 -&gt; 112 */
+}</code></pre></div>
+  <div class="code"><div class="code-bar"><span>mini_memory.c · mini_calloc final (ex. 3, 4, 7, 9, 11)</span><button type="button" class="copy">Copier</button></div><pre><code>void *mini_calloc(size_t size_element, size_t number_element)
+{
+    /* Ex. 11.1 : rien à réserver (et évite la division par 0 juste après) */
+    if (size_element == 0 || number_element == 0)
+        return NULL;
+    /* Ex. 11.1 : la multiplication déborderait -&gt; on refuse AVANT de la faire */
+    if (number_element &gt; SIZE_MAX / size_element) {
+        errno = ENOMEM;
+        return NULL;
+    }
+    size_t taille = arrondi(size_element * number_element);   /* Ex. 3.1 */
+    size_t entete = arrondi(sizeof(struct malloc_element));
+    if (taille == 0) {
+        errno = ENOMEM;
+        return NULL;
+    }
+
+    /* Ex. 9 : d'abord chercher une zone LIBRE assez grande (first fit) */
+    for (struct malloc_element *e = malloc_list; e != NULL; e = e-&gt;next_malloc) {
+        if (e-&gt;status == 0 &amp;&amp; e-&gt;size &gt;= taille) {
+            e-&gt;status = 1;
+            mini_memset(e-&gt;zone, 0, e-&gt;size);    /* toute la zone remise à 0 */
+            return e-&gt;zone;                      /* pas de sbrk */
+        }
+    }
+
+    /* Ex. 11.2 : l'addition fiche + zone déborderait-elle ? */
+    if (taille &gt; SIZE_MAX - entete) {
+        errno = ENOMEM;
+        return NULL;
+    }
+
+    /* Ex. 7.3a : UN seul sbrk pour la fiche ET la zone, l'une derrière l'autre */
+    void *p = sbrk((intptr_t)(entete + taille));
+    if (p == (void *)-1) {                       /* Ex. 3.3 : échec = (void *)-1, pas NULL */
+        errno = ENOMEM;
+        return NULL;
+    }
+
+    struct malloc_element *e = p;                /* Ex. 7.3b : le début est la fiche   */
+    e-&gt;zone = (char *)p + entete;                /* Ex. 7.3c : la zone juste après     */
+    e-&gt;size = taille;                            /* Ex. 7.3d */
+    e-&gt;status = 1;
+    e-&gt;next_malloc = NULL;
+    mini_memset(e-&gt;zone, 0, taille);             /* Ex. 7.3e : e-&gt;zone, PAS p !        */
+
+    /* Ex. 7.4 : accrocher la fiche à la FIN de la liste */
+    if (malloc_list == NULL) {
+        malloc_list = e;                         /* liste vide : première fiche */
+    } else {
+        struct malloc_element *cur = malloc_list;
+        while (cur-&gt;next_malloc != NULL)         /* s'arrêter SUR la dernière */
+            cur = cur-&gt;next_malloc;
+        cur-&gt;next_malloc = e;
+    }
+    return e-&gt;zone;                              /* Ex. 7.3g */
+}</code></pre></div>
+  <div class="callout tip"><b class="t">Si tu ne fais pas l'arrondi facultatif</b><p>Remplace les deux lignes <code>arrondi(...)</code> par <code>size_t taille = size_element * number_element;</code> et <code>size_t entete = sizeof(struct malloc_element);</code>, et supprime le test <code>if (taille == 0)</code>. Avec l'arrondi, l'essai de l'exercice 10 donne exactement <code>b - a = 0x90 = 144</code> comme dans le sujet (32 de fiche + 100 arrondi à 112). Sans l'arrondi : 132.</p></div>
+  <div class="code"><div class="code-bar"><span>mini_memory.c · mini_free (ex. 8)</span><button type="button" class="copy">Copier</button></div><pre><code>void mini_free(void *ptr)
+{
+    if (ptr == NULL)                             /* Ex. 8.1 : comme free(NULL) */
+        return;
+    for (struct malloc_element *e = malloc_list; e != NULL; e = e-&gt;next_malloc) {
+        if (e-&gt;zone == ptr) {                    /* Ex. 8.2-8.3 : trouvée */
+            mini_memset(e-&gt;zone, 0, e-&gt;size);    /* Ex. 8b : effacer (mot de passe...) */
+            e-&gt;status = 0;
+            return;
+        }
+    }
+    /* Ex. 8.4 : adresse inconnue -&gt; on ne touche à rien */
+}</code></pre></div>
+  <div class="callout trap"><b class="t">Erreur de segmentation ?</b><p>Le plus souvent : ta boucle sur la liste ne s'arrête pas au <code>NULL</code>, ou tu écris dans la zone avant d'avoir testé le retour de <code>sbrk</code>. Pour trouver la dernière fiche : <code>while (cur-&gt;next_malloc != NULL)</code>, pas <code>while (cur != NULL)</code>.</p></div>
+
+  <h3>Exercice 10 · ce que tu dois voir</h3>
+  <p><code>a</code> et <code>b</code> ont des adresses différentes ; après <code>mini_free(a)</code>, <code>c = mini_calloc(1, 50)</code> a <b>la même adresse que a</b> (50 ≤ 100, la zone libre est réutilisée). Cas à prédire : libérer b puis demander 100 → on récupère b ; demander 200 alors que seules des zones de 100 sont libres → nouvelle adresse (nouveau <code>sbrk</code>) ; <code>mini_free(NULL)</code> → rien.</p>
+  <div class="code"><div class="code-bar"><span>tests/main.c · tous les essais de l'exercice 10 (testé)</span><button type="button" class="copy">Copier</button></div><pre><code>/* tests/main.c : essais de l'exercice 10, étape 5 */
+#include &lt;stdio.h&gt;
+#include "mini_lib.h"
+
+int main(void)
+{
+    char *a = mini_calloc(1, 100);
+    char *b = mini_calloc(1, 100);
+    printf("a = %p\nb = %p\n", (void *)a, (void *)b);
+    mini_free(a);
+    char *c = mini_calloc(1, 50);          /* prédiction : c == a */
+    printf("c = %p\n", (void *)c);
+
+    mini_free(b);
+    char *d = mini_calloc(1, 100);         /* prédiction : d == b */
+    printf("d = %p (b = %p)\n", (void *)d, (void *)b);
+
+    char *e = mini_calloc(1, 200);         /* prédiction : nouvelle adresse */
+    printf("e = %p\n", (void *)e);
+
+    mini_free(NULL);                       /* prédiction : rien */
+    mini_free(c);
+    mini_free(c);                          /* double free : rien de visible */
+    printf("fin des essais\n");
+    fflush(stdout);   /* vider le tampon de printf : _exit ne le fait pas ! */
+    mini_exit(0);
+}</code></pre></div>
+  <p>Résultat obtenu : <code>c</code> = <code>a</code>, <code>d</code> = <code>b</code>, <code>e</code> = nouvelle adresse, et le double <code>mini_free(c)</code> ne provoque rien de visible.</p>
+  <div class="callout okc"><b class="t">strace -e trace=brk ./essai : la demande de c a-t-elle provoqué un brk ?</b><p><b>Non.</b> Vérifié : on voit les 2 <code>brk(NULL)</code> du démarrage, un <code>brk</code> pour a (+0x90), un pour b (+0x90), ceux de <code>printf</code> (gros saut d'environ 0x21000), puis un pour e (+0xf0 = 32 + 208). Rien pour c ni pour d : ces zones ont été réutilisées sans demander de mémoire au noyau.</p></div>
+
+  <h3>Exercice 12 · mini_exit (version finale, dans mini_io.c)</h3>
+  <p>D'abord une ligne : <code>_exit(code);</code>. Elle grandit ensuite aux exercices 16 et 28 :</p>
+  <div class="code"><div class="code-bar"><span>mini_io.c · mini_exit final (ex. 12, 16, 28)</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 12, 16, 28 : vider stdout, puis TOUS les fichiers, puis _exit */
+void mini_exit(int code)
+{
+    mini_flush_stdout();                                  /* Ex. 16 */
+    for (MYFILE *f = myfile_list; f != NULL; f = f-&gt;next) /* Ex. 28 */
+        mini_fflush(f);
+    _exit(code);                                          /* l'appel système */
+}</code></pre></div>
+  <details class="answer"><summary>Fichier mini_memory.c complet</summary><div>
+    <div class="code"><div class="code-bar"><span>src/mini_lib/mini_memory.c</span><button type="button" class="copy">Copier</button></div><pre><code>#include &lt;errno.h&gt;      /* errno, ENOMEM */
+#include &lt;stdint.h&gt;     /* intptr_t, SIZE_MAX */
+#include &lt;unistd.h&gt;     /* sbrk */
+#include "mini_lib.h"
+
+/* Ex. 6 : la "fiche" d'une zone donnée à l'utilisateur */
+struct malloc_element {
+    void *zone;                          /* adresse donnée à l'utilisateur   */
+    size_t size;                         /* taille de la zone, en octets     */
+    int status;                          /* 0 = libre, 1 = utilisée          */
+    struct malloc_element *next_malloc;  /* fiche suivante (NULL = fin)      */
+};
+
+/* Ex. 7 : début de la liste des fiches (vide au départ) */
+static struct malloc_element *malloc_list = NULL;
+
+/* Ex. 11.4 (facultatif) : arrondir n au multiple de 16 supérieur.
+   Retourne 0 si l'arrondi dépasserait SIZE_MAX. */
+static size_t arrondi(size_t n)
+{
+    if (n &gt; SIZE_MAX - 15)
+        return 0;
+    return (n + 15) / 16 * 16;           /* ex : 100 -&gt; 112 */
+}
+
+void *mini_calloc(size_t size_element, size_t number_element)
+{
+    /* Ex. 11.1 : rien à réserver (et évite la division par 0 juste après) */
+    if (size_element == 0 || number_element == 0)
+        return NULL;
+    /* Ex. 11.1 : la multiplication déborderait -&gt; on refuse AVANT de la faire */
+    if (number_element &gt; SIZE_MAX / size_element) {
+        errno = ENOMEM;
+        return NULL;
+    }
+    size_t taille = arrondi(size_element * number_element);   /* Ex. 3.1 */
+    size_t entete = arrondi(sizeof(struct malloc_element));
+    if (taille == 0) {
+        errno = ENOMEM;
+        return NULL;
+    }
+
+    /* Ex. 9 : d'abord chercher une zone LIBRE assez grande (first fit) */
+    for (struct malloc_element *e = malloc_list; e != NULL; e = e-&gt;next_malloc) {
+        if (e-&gt;status == 0 &amp;&amp; e-&gt;size &gt;= taille) {
+            e-&gt;status = 1;
+            mini_memset(e-&gt;zone, 0, e-&gt;size);    /* toute la zone remise à 0 */
+            return e-&gt;zone;                      /* pas de sbrk */
+        }
+    }
+
+    /* Ex. 11.2 : l'addition fiche + zone déborderait-elle ? */
+    if (taille &gt; SIZE_MAX - entete) {
+        errno = ENOMEM;
+        return NULL;
+    }
+
+    /* Ex. 7.3a : UN seul sbrk pour la fiche ET la zone, l'une derrière l'autre */
+    void *p = sbrk((intptr_t)(entete + taille));
+    if (p == (void *)-1) {                       /* Ex. 3.3 : échec = (void *)-1, pas NULL */
+        errno = ENOMEM;
+        return NULL;
+    }
+
+    struct malloc_element *e = p;                /* Ex. 7.3b : le début est la fiche   */
+    e-&gt;zone = (char *)p + entete;                /* Ex. 7.3c : la zone juste après     */
+    e-&gt;size = taille;                            /* Ex. 7.3d */
+    e-&gt;status = 1;
+    e-&gt;next_malloc = NULL;
+    mini_memset(e-&gt;zone, 0, taille);             /* Ex. 7.3e : e-&gt;zone, PAS p !        */
+
+    /* Ex. 7.4 : accrocher la fiche à la FIN de la liste */
+    if (malloc_list == NULL) {
+        malloc_list = e;                         /* liste vide : première fiche */
+    } else {
+        struct malloc_element *cur = malloc_list;
+        while (cur-&gt;next_malloc != NULL)         /* s'arrêter SUR la dernière */
+            cur = cur-&gt;next_malloc;
+        cur-&gt;next_malloc = e;
+    }
+    return e-&gt;zone;                              /* Ex. 7.3g */
+}
+
+void mini_free(void *ptr)
+{
+    if (ptr == NULL)                             /* Ex. 8.1 : comme free(NULL) */
+        return;
+    for (struct malloc_element *e = malloc_list; e != NULL; e = e-&gt;next_malloc) {
+        if (e-&gt;zone == ptr) {                    /* Ex. 8.2-8.3 : trouvée */
+            mini_memset(e-&gt;zone, 0, e-&gt;size);    /* Ex. 8b : effacer (mot de passe...) */
+            e-&gt;status = 0;
+            return;
+        }
+    }
+    /* Ex. 8.4 : adresse inconnue -&gt; on ne touche à rien */
+}</code></pre></div>
+  </div></details>
+</section>
+
+<!-- ============ TP CHAINES ============ -->
+<section class="chap page-sec" id="tp-str">
+  <div class="chap-head">
+    <span class="tag">Sujet · exercices 13 à 22 · 5 points</span>
+    <h2>Partie 2 : l'affichage et les chaînes</h2>
+    <label class="check"><input type="checkbox" data-done="tp-str"> Je maîtrise</label>
+  </div>
+  <div class="manref"><b>Dans man :</b> <code>man 2 write</code> <code>man 2 read</code> <code>man 3 strcmp</code> <code>man 3 strstr</code> <code>man 3 errno</code></div>
+
+  <h3>Exercices 13 à 16 · le tampon d'affichage</h3>
+  <p>Un appel système coûte cher. <code>mini_printf</code> range donc les caractères dans un tampon de 1024 octets et ne fait un <code>write</code> que dans deux cas : le tampon est <b>plein</b>, ou elle vient de ranger un <code>'\n'</code>. La variable <code>ind</code> sert à deux choses : c'est le nombre de caractères en attente <b>et</b> le numéro de la première case libre.</p>
+  <div class="code"><div class="code-bar"><span>mini_string.c · en haut du fichier (ex. 13)</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 13 : le tampon d'affichage */
+static char *buffer = NULL;   /* NULL tant qu'il n'a pas été réservé */
+static size_t ind = 0;        /* nb de caractères en attente = 1re case libre */</code></pre></div>
+  <div class="code"><div class="code-bar"><span>mini_string.c · mini_flush_stdout (ex. 14.2)</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 14.2 : vider le tampon sur la sortie standard */
+int mini_flush_stdout(void)
+{
+    if (buffer == NULL || ind == 0)
+        return 0;                            /* rien à faire */
+    int r = mini_write_all(STDOUT_FILENO, buffer, ind);
+    ind = 0;                                 /* tampon de nouveau vide */
+    return r == 0 ? 0 : -1;
+}</code></pre></div>
+  <div class="code"><div class="code-bar"><span>mini_string.c · mini_printf (ex. 14)</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 14 : ranger les caractères, write seulement si plein ou '\n' */
+void mini_printf(const char *msg)
+{
+    if (buffer == NULL) {
+        buffer = mini_calloc(1, BUF_SIZE);   /* 1er appel : réserver */
+        if (buffer == NULL)
+            return;                          /* impossible d'afficher */
+    }
+    for (size_t i = 0; msg[i] != '\0'; i++) {
+        buffer[ind] = msg[i];
+        ind++;
+        if (ind == BUF_SIZE || msg[i] == '\n')
+            mini_flush_stdout();
+    }
+}</code></pre></div>
+  <div class="callout okc"><b class="t">Vérifié avec strace sur exemple_printf</b><p>6 appels à <code>mini_printf</code>, mais seulement <b>4 write</b> : <code>"ligne 1\n"</code>, <code>"ligne 2\n"</code>, <code>"sans retour a la ligne, suite de la ligne\n"</code> (42 octets, vidé par le <code>"\n"</code> seul), et <code>"fin sans retour"</code>, écrit par <code>mini_exit</code>.</p></div>
+
+  <h3>Exercices 17 et 18 · mini_scanf et le '\0'</h3>
+  <p><code>read</code> range des octets, il n'ajoute jamais de <code>'\0'</code>. Si le tableau est plein, <code>mini_printf</code> continue de lire après la fin du tableau et affiche n'importe quoi. Solution : lire au plus <code>size_buffer - 1</code> octets, puis <code>buffer[n] = '\0'</code>.</p>
+  <div class="code"><div class="code-bar"><span>mini_string.c · mini_scanf (ex. 17-18)</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 17-18 : lire au clavier, toujours terminer par '\0' */
+ssize_t mini_scanf(char *buffer_user, size_t size_buffer)
+{
+    if (size_buffer == 0)                    /* pas même la place du '\0' */
+        return -1;
+    ssize_t n = read(STDIN_FILENO, buffer_user, size_buffer - 1);  /* garder 1 case */
+    if (n == -1)
+        return -1;
+    buffer_user[n] = '\0';
+    return n;
+}</code></pre></div>
+  <p>Vérifié : avec <code>char nom[8]</code>, taper « Maximilien » donne <code>Bonjour Maximil</code> (7 lettres + <code>'\0'</code>).</p>
+
+  <h3>Exercice 19 · les brouillons (dans tests/main.c)</h3>
+  <div class="code"><div class="code-bar"><span>tests/main.c · essai_strlen, essai_strcpy, essai_strcmp</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 19 : BROUILLONS, à mettre dans tests/main.c au-dessus de main.
+   Ils marchent, mais ont les défauts étudiés à l'exercice 20. */
+int essai_strlen(char *s)
+{
+    int i = 0;
+    while (s[i] != '\0')            /* avancer jusqu'au '\0' */
+        i++;
+    return i;                       /* nb de caractères avant '\0' */
+}
+
+int essai_strcpy(char *s, char *d)  /* copie s DANS d */
+{
+    int i = 0;
+    while (s[i] != '\0') {
+        d[i] = s[i];
+        i++;
+    }
+    d[i] = '\0';                    /* ne pas oublier le '\0' */
+    return i;                       /* nb de caractères copiés */
+}
+
+int essai_strcmp(char *s1, char *s2)
+{
+    int i = 0;
+    while (s1[i] != '\0' &amp;&amp; s1[i] == s2[i])   /* égaux et pas fini */
+        i++;
+    return s1[i] - s2[i];           /* 0 si identiques */
+}</code></pre></div>
+  <div class="code"><div class="code-bar"><span>tests/main.c · les essais demandés (testé : 7, bonjour, 0, -1)</span><button type="button" class="copy">Copier</button></div><pre><code>int main(void)
+{
+    char t[20];
+    printf("longueur : %d\n", essai_strlen("bonjour"));       /* 7 */
+    essai_strcpy("bonjour", t);
+    printf("copie : %s\n", t);                                 /* bonjour */
+    printf("abc/abc : %d\n", essai_strcmp("abc", "abc"));      /* 0 */
+    printf("abc/abd : %d\n", essai_strcmp("abc", "abd"));      /* négatif */
+    return 0;
+}</code></pre></div>
+  <p>Attention à l'ordre des paramètres imposé par le sujet : <code>essai_strcpy(s, d)</code> copie <code>s</code> <b>dans</b> <code>d</code>, l'inverse du vrai <code>strcpy(dest, src)</code>.</p>
+  <h3>Exercice 20 · les versions sûres (dans mini_string.c)</h3>
+  <p>Une chaîne C = des caractères + un <code>'\0'</code> final. Toutes ces fonctions avancent jusqu'à lui. Compteurs en <code>size_t</code> (jamais négatif, pas limité à 2 milliards).</p>
+  <div class="code"><div class="code-bar"><span>mini_string.c · mini_strlen</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 20 : versions sûres */
+size_t mini_strlen(const char *s)
+{
+    size_t n = 0;                            /* size_t : pas de limite à 2 milliards */
+    while (s[n] != '\0')
+        n++;
+    return n;
+}</code></pre></div>
+  <div class="code"><div class="code-bar"><span>mini_string.c · mini_strcmp et mini_strncmp</span><button type="button" class="copy">Copier</button></div><pre><code>int mini_strcmp(const char *s1, const char *s2)
+{
+    while (*s1 != '\0' &amp;&amp; *s1 == *s2) {      /* avancer tant que c'est égal */
+        s1++;
+        s2++;
+    }
+    /* unsigned char : sinon 'é' (code &gt; 127) serait négatif */
+    return (int)(unsigned char)*s1 - (int)(unsigned char)*s2;
+}
+
+int mini_strncmp(const char *s1, const char *s2, size_t n)
+{
+    for (size_t i = 0; i &lt; n; i++) {
+        if (s1[i] != s2[i] || s1[i] == '\0')
+            return (int)(unsigned char)s1[i] - (int)(unsigned char)s2[i];
+    }
+    return 0;                                /* n premiers caractères identiques */
+}</code></pre></div>
+  <div class="code"><div class="code-bar"><span>mini_string.c · mini_memcpy et mini_strlcpy</span><button type="button" class="copy">Copier</button></div><pre><code>void *mini_memcpy(void *dst, const void *src, size_t n)
+{
+    unsigned char *d = dst;
+    const unsigned char *s = src;
+    for (size_t i = 0; i &lt; n; i++)
+        d[i] = s[i];
+    return dst;
+}
+
+size_t mini_strlcpy(char *dst, const char *src, size_t size)
+{
+    size_t n = mini_strlen(src);
+    if (size == 0)
+        return n;                            /* rien à copier */
+    size_t a_copier = (n &lt; size) ? n : size - 1;   /* tient ou coupe */
+    mini_memcpy(dst, src, a_copier);
+    dst[a_copier] = '\0';                    /* toujours terminée */
+    return n;                                /* &gt;= size : la chaîne a été coupée */
+}</code></pre></div>
+  <p><b>Comment lire le retour de mini_strlcpy</b> : il vaut toujours la longueur de <code>src</code>. Si cette valeur est <code>&gt;= size</code>, la chaîne a été coupée. Ex. : <code>mini_strlcpy(t, "bonjour tout le monde", 8)</code> met <code>"bonjour"</code> dans t et retourne 21.</p>
+  <div class="code"><div class="code-bar"><span>mini_string.c · mini_strstr</span><button type="button" class="copy">Copier</button></div><pre><code>const char *mini_strstr(const char *meule, const char *aiguille)
+{
+    if (aiguille[0] == '\0')
+        return meule;                        /* chaîne vide : trouvée au début */
+    for (size_t i = 0; meule[i] != '\0'; i++) {
+        size_t j = 0;
+        while (aiguille[j] != '\0' &amp;&amp; meule[i + j] == aiguille[j])
+            j++;
+        if (aiguille[j] == '\0')             /* toute l'aiguille correspond */
+            return meule + i;
+    }
+    return NULL;
+}</code></pre></div>
+
+  <h3>Exercice 21 · nombres et chaînes</h3>
+  <ol class="steps">
+    <li><span><b>itoa</b> : le dernier chiffre est <code>v % 10</code>, puis <code>v /= 10</code>. Les chiffres sortent à l'envers (1234 donne 4, 3, 2, 1) : on les met dans un tableau provisoire puis on les recopie à l'endroit.</span></li>
+    <li><span>Le caractère du chiffre c est <code>'0' + c</code>. Le <code>do … while</code> fait que 0 donne bien <code>"0"</code>.</span></li>
+    <li><span><b>atoi</b> : <code>nombre = nombre * 10 + (caractere - '0')</code>, en refusant tout ce qui n'est pas un chiffre et en testant le dépassement <b>avant</b> de multiplier.</span></li>
+  </ol>
+  <div class="code"><div class="code-bar"><span>mini_string.c · mini_itoa</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 21 : nombre -&gt; chaîne. Retourne le nb de caractères, 0 si trop petit */
+size_t mini_itoa(long valeur, char *buf, size_t taille)
+{
+    char tmp[24];                            /* chiffres à l'envers */
+    size_t k = 0;
+    int negatif = valeur &lt; 0;
+    /* valeur absolue en unsigned long : -LONG_MIN ne tient pas dans un long */
+    unsigned long v = negatif ? 0UL - (unsigned long)valeur : (unsigned long)valeur;
+
+    do {                                     /* do...while : 0 donne bien "0" */
+        tmp[k++] = (char)('0' + v % 10);     /* dernier chiffre */
+        v /= 10;
+    } while (v != 0);
+    if (negatif)
+        tmp[k++] = '-';
+
+    if (k + 1 &gt; taille)                      /* + 1 pour le '\0' */
+        return 0;
+    for (size_t i = 0; i &lt; k; i++)           /* recopier à l'endroit */
+        buf[i] = tmp[k - 1 - i];
+    buf[k] = '\0';
+    return k;
+}</code></pre></div>
+  <div class="code"><div class="code-bar"><span>mini_string.c · mini_atoi</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 21 : chaîne -&gt; nombre. 0 si correct, -1 sinon */
+int mini_atoi(const char *s, long *resultat)
+{
+    size_t i = 0;
+    int negatif = 0;
+    if (s[0] == '-') {
+        negatif = 1;
+        i = 1;
+    }
+    if (s[i] == '\0')                        /* chaîne vide ou "-" tout seul */
+        return -1;
+    long nombre = 0;
+    for (; s[i] != '\0'; i++) {
+        if (s[i] &lt; '0' || s[i] &gt; '9')        /* "4x" refusé */
+            return -1;
+        int chiffre = s[i] - '0';
+        if (nombre &gt; (LONG_MAX - chiffre) / 10)   /* tester AVANT de multiplier */
+            return -1;
+        nombre = nombre * 10 + chiffre;
+    }
+    *resultat = negatif ? -nombre : nombre;
+    return 0;
+}</code></pre></div>
+
+  <h3>Exercice 22 · mini_perror</h3>
+  <div class="code"><div class="code-bar"><span>mini_string.c · mini_perror</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 22 : "message: erreur N" sur la sortie d'erreur, sans tampon */
+void mini_perror(const char *message)
+{
+    int e = errno;                           /* sauver errno TOUT DE SUITE */
+    char num[24];
+    size_t lg = mini_itoa(e, num, sizeof num);
+    mini_write_all(STDERR_FILENO, message, mini_strlen(message));
+    mini_write_all(STDERR_FILENO, ": erreur ", 9);
+    mini_write_all(STDERR_FILENO, num, lg);
+    mini_write_all(STDERR_FILENO, "\n", 1);
+}</code></pre></div>
+  <p>Vérifié : <code>read(99, ...)</code> puis <code>mini_perror("read")</code> affiche <code>read: erreur 9</code> (9 = EBADF, « Bad file descriptor »).</p>
+  <details class="answer"><summary>Fichier mini_string.c complet</summary><div>
+    <div class="code"><div class="code-bar"><span>src/mini_lib/mini_string.c</span><button type="button" class="copy">Copier</button></div><pre><code>#include &lt;errno.h&gt;
+#include &lt;limits.h&gt;     /* LONG_MAX */
+#include &lt;unistd.h&gt;     /* read, STDIN_FILENO, STDOUT_FILENO, STDERR_FILENO */
+#include "mini_lib.h"
+
+/* Ex. 13 : le tampon d'affichage */
+static char *buffer = NULL;   /* NULL tant qu'il n'a pas été réservé */
+static size_t ind = 0;        /* nb de caractères en attente = 1re case libre */
+
+/* Ex. 4 : écrire c dans les n premiers octets de dst */
+void *mini_memset(void *dst, int c, size_t n)
+{
+    unsigned char *d = dst;                  /* la zone vue comme des octets */
+    for (size_t i = 0; i &lt; n; i++)
+        d[i] = (unsigned char)c;
+    return dst;
+}
+
+/* Ex. 14.2 : vider le tampon sur la sortie standard */
+int mini_flush_stdout(void)
+{
+    if (buffer == NULL || ind == 0)
+        return 0;                            /* rien à faire */
+    int r = mini_write_all(STDOUT_FILENO, buffer, ind);
+    ind = 0;                                 /* tampon de nouveau vide */
+    return r == 0 ? 0 : -1;
+}
+
+/* Ex. 14 : ranger les caractères, write seulement si plein ou '\n' */
+void mini_printf(const char *msg)
+{
+    if (buffer == NULL) {
+        buffer = mini_calloc(1, BUF_SIZE);   /* 1er appel : réserver */
+        if (buffer == NULL)
+            return;                          /* impossible d'afficher */
+    }
+    for (size_t i = 0; msg[i] != '\0'; i++) {
+        buffer[ind] = msg[i];
+        ind++;
+        if (ind == BUF_SIZE || msg[i] == '\n')
+            mini_flush_stdout();
+    }
+}
+
+/* Ex. 17-18 : lire au clavier, toujours terminer par '\0' */
+ssize_t mini_scanf(char *buffer_user, size_t size_buffer)
+{
+    if (size_buffer == 0)                    /* pas même la place du '\0' */
+        return -1;
+    ssize_t n = read(STDIN_FILENO, buffer_user, size_buffer - 1);  /* garder 1 case */
+    if (n == -1)
+        return -1;
+    buffer_user[n] = '\0';
+    return n;
+}
+
+/* Ex. 20 : versions sûres */
+size_t mini_strlen(const char *s)
+{
+    size_t n = 0;                            /* size_t : pas de limite à 2 milliards */
+    while (s[n] != '\0')
+        n++;
+    return n;
+}
+
+int mini_strcmp(const char *s1, const char *s2)
+{
+    while (*s1 != '\0' &amp;&amp; *s1 == *s2) {      /* avancer tant que c'est égal */
+        s1++;
+        s2++;
+    }
+    /* unsigned char : sinon 'é' (code &gt; 127) serait négatif */
+    return (int)(unsigned char)*s1 - (int)(unsigned char)*s2;
+}
+
+int mini_strncmp(const char *s1, const char *s2, size_t n)
+{
+    for (size_t i = 0; i &lt; n; i++) {
+        if (s1[i] != s2[i] || s1[i] == '\0')
+            return (int)(unsigned char)s1[i] - (int)(unsigned char)s2[i];
+    }
+    return 0;                                /* n premiers caractères identiques */
+}
+
+void *mini_memcpy(void *dst, const void *src, size_t n)
+{
+    unsigned char *d = dst;
+    const unsigned char *s = src;
+    for (size_t i = 0; i &lt; n; i++)
+        d[i] = s[i];
+    return dst;
+}
+
+size_t mini_strlcpy(char *dst, const char *src, size_t size)
+{
+    size_t n = mini_strlen(src);
+    if (size == 0)
+        return n;                            /* rien à copier */
+    size_t a_copier = (n &lt; size) ? n : size - 1;   /* tient ou coupe */
+    mini_memcpy(dst, src, a_copier);
+    dst[a_copier] = '\0';                    /* toujours terminée */
+    return n;                                /* &gt;= size : la chaîne a été coupée */
+}
+
+const char *mini_strstr(const char *meule, const char *aiguille)
+{
+    if (aiguille[0] == '\0')
+        return meule;                        /* chaîne vide : trouvée au début */
+    for (size_t i = 0; meule[i] != '\0'; i++) {
+        size_t j = 0;
+        while (aiguille[j] != '\0' &amp;&amp; meule[i + j] == aiguille[j])
+            j++;
+        if (aiguille[j] == '\0')             /* toute l'aiguille correspond */
+            return meule + i;
+    }
+    return NULL;
+}
+
+/* Ex. 21 : nombre -&gt; chaîne. Retourne le nb de caractères, 0 si trop petit */
+size_t mini_itoa(long valeur, char *buf, size_t taille)
+{
+    char tmp[24];                            /* chiffres à l'envers */
+    size_t k = 0;
+    int negatif = valeur &lt; 0;
+    /* valeur absolue en unsigned long : -LONG_MIN ne tient pas dans un long */
+    unsigned long v = negatif ? 0UL - (unsigned long)valeur : (unsigned long)valeur;
+
+    do {                                     /* do...while : 0 donne bien "0" */
+        tmp[k++] = (char)('0' + v % 10);     /* dernier chiffre */
+        v /= 10;
+    } while (v != 0);
+    if (negatif)
+        tmp[k++] = '-';
+
+    if (k + 1 &gt; taille)                      /* + 1 pour le '\0' */
+        return 0;
+    for (size_t i = 0; i &lt; k; i++)           /* recopier à l'endroit */
+        buf[i] = tmp[k - 1 - i];
+    buf[k] = '\0';
+    return k;
+}
+
+/* Ex. 21 : chaîne -&gt; nombre. 0 si correct, -1 sinon */
+int mini_atoi(const char *s, long *resultat)
+{
+    size_t i = 0;
+    int negatif = 0;
+    if (s[0] == '-') {
+        negatif = 1;
+        i = 1;
+    }
+    if (s[i] == '\0')                        /* chaîne vide ou "-" tout seul */
+        return -1;
+    long nombre = 0;
+    for (; s[i] != '\0'; i++) {
+        if (s[i] &lt; '0' || s[i] &gt; '9')        /* "4x" refusé */
+            return -1;
+        int chiffre = s[i] - '0';
+        if (nombre &gt; (LONG_MAX - chiffre) / 10)   /* tester AVANT de multiplier */
+            return -1;
+        nombre = nombre * 10 + chiffre;
+    }
+    *resultat = negatif ? -nombre : nombre;
+    return 0;
+}
+
+/* Ex. 22 : "message: erreur N" sur la sortie d'erreur, sans tampon */
+void mini_perror(const char *message)
+{
+    int e = errno;                           /* sauver errno TOUT DE SUITE */
+    char num[24];
+    size_t lg = mini_itoa(e, num, sizeof num);
+    mini_write_all(STDERR_FILENO, message, mini_strlen(message));
+    mini_write_all(STDERR_FILENO, ": erreur ", 9);
+    mini_write_all(STDERR_FILENO, num, lg);
+    mini_write_all(STDERR_FILENO, "\n", 1);
+}</code></pre></div>
+  </div></details>
+</section>
+
+<!-- ============ TP FICHIERS ============ -->
+<section class="chap page-sec" id="tp-io">
+  <div class="chap-head">
+    <span class="tag">Sujet · exercices 23 à 33 · 5 points</span>
+    <h2>Partie 3 : les fichiers avec tampon</h2>
+    <label class="check"><input type="checkbox" data-done="tp-io"> Je maîtrise</label>
+  </div>
+  <div class="manref"><b>Dans man :</b> <code>man 2 open</code> <code>man 2 read</code> <code>man 2 write</code> <code>man 2 close</code> <code>man 2 lseek</code></div>
+
+  <h3>Exercice 23 · la fiche MYFILE (déjà dans mini_lib.h)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Champ</th><th>Sens</th><th>Valeur au départ</th></tr></thead>
+    <tbody>
+      <tr><td><code>fd</code></td><td>descripteur retourné par open</td><td>—</td></tr>
+      <tr><td><code>buffer_read</code></td><td>tampon de lecture, 2048 octets</td><td>NULL (réservé à la 1re lecture)</td></tr>
+      <tr><td><code>ind_read</code></td><td>prochain octet à donner</td><td><b>-1</b> = tampon pas réservé</td></tr>
+      <tr><td><code>lus</code></td><td>octets réellement rangés par le dernier read</td><td>0</td></tr>
+      <tr><td><code>buffer_write</code></td><td>tampon d'écriture, 2048 octets</td><td>NULL</td></tr>
+      <tr><td><code>ind_write</code></td><td>octets en attente d'écriture</td><td><b>-1</b> = tampon pas réservé</td></tr>
+      <tr><td><code>mode</code></td><td>'r', 'w', 'a' ou 'b'</td><td>—</td></tr>
+      <tr><td><code>next</code></td><td>fiche du fichier ouvert suivant</td><td>tête de <code>myfile_list</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>En haut de <code>mini_io.c</code> : <code>static MYFILE *myfile_list = NULL;</code>. Le sujet fournit déjà <code>mini_write_all</code> dans ce fichier : elle rappelle <code>write</code> jusqu'à ce que tout soit écrit.</p>
+
+  <h3>Exercice 24 · mini_fopen</h3>
+  <div class="code"><div class="code-bar"><span>mini_io.c · mini_fopen</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 24 */
+MYFILE *mini_fopen(const char *file, char mode)
+{
+    int options;
+    switch (mode) {
+    case 'r': options = O_RDONLY;                      break;
+    case 'w': options = O_WRONLY | O_CREAT | O_TRUNC;  break;
+    case 'a': options = O_WRONLY | O_CREAT | O_APPEND; break;
+    case 'b': options = O_RDWR;                        break;
+    default:
+        errno = EINVAL;                       /* mode inconnu */
+        return NULL;
+    }
+    int fd = open(file, options, 0644);
+    if (fd == -1)
+        return NULL;                          /* errno déjà rempli par open */
+
+    MYFILE *f = mini_calloc(1, sizeof(MYFILE));
+    if (f == NULL) {
+        close(fd);                            /* ne pas laisser le fichier ouvert */
+        return NULL;
+    }
+    f-&gt;fd = fd;
+    f-&gt;mode = mode;
+    f-&gt;ind_read = -1;                         /* tampons pas encore réservés */
+    f-&gt;ind_write = -1;
+    f-&gt;next = myfile_list;                    /* ajout en TÊTE de liste */
+    myfile_list = f;
+    return f;
+}</code></pre></div>
+  <p>Vérifié : <code>'r'</code> sur un fichier absent donne <code>essai.txt: erreur 2</code> (ENOENT), un mode inconnu met <code>errno</code> à EINVAL.</p>
+
+  <h3>Exercice 25 · mini_fread</h3>
+<pre class="tree">  buffer_read :  [ déjà donnés | pas encore donnés | cases sans valeur ]
+                 0             ↑ ind_read          ↑ lus               2048
+  reste à donner = lus - ind_read      tampon épuisé quand ind_read == lus</pre>
+  <div class="code"><div class="code-bar"><span>mini_io.c · mini_fread</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 25 : lecture avec tampon */
+ssize_t mini_fread(void *buffer, size_t size_element, size_t number_element, MYFILE *file)
+{
+    if (size_element != 0 &amp;&amp; number_element &gt; SIZE_MAX / size_element)
+        return -1;                            /* protection Ex. 11 */
+    size_t demande = size_element * number_element;
+
+    if (file-&gt;ind_read == -1) {               /* 1er appel : réserver */
+        file-&gt;buffer_read = mini_calloc(1, IOBUFFER_SIZE);
+        if (file-&gt;buffer_read == NULL)
+            return -1;
+        file-&gt;ind_read = 0;
+        file-&gt;lus = 0;                        /* existe mais vide */
+    }
+
+    size_t fait = 0;
+    while (fait &lt; demande) {
+        if (file-&gt;ind_read == file-&gt;lus) {    /* a) tampon épuisé : UN read */
+            ssize_t r = read(file-&gt;fd, file-&gt;buffer_read, IOBUFFER_SIZE);
+            if (r == -1)
+                return -1;
+            if (r == 0)
+                break;                        /* fin du fichier */
+            file-&gt;lus = r;
+            file-&gt;ind_read = 0;
+        }
+        size_t reste = (size_t)(file-&gt;lus - file-&gt;ind_read);   /* b) */
+        size_t n = (reste &lt; demande - fait) ? reste : demande - fait;
+        mini_memcpy((unsigned char *)buffer + fait,             /* c) */
+                    file-&gt;buffer_read + file-&gt;ind_read, n);
+        file-&gt;ind_read += (ssize_t)n;                           /* d) */
+        fait += n;
+    }
+    return (ssize_t)fait;
+}</code></pre></div>
+  <div class="code"><div class="code-bar"><span>tests/main.c · vérification de l'exercice 25 (testé)</span><button type="button" class="copy">Copier</button></div><pre><code>/* tests/main.c : vérification de l'exercice 25
+   avant : echo "bonjour le monde" &gt; essai.txt */
+#include &lt;stdio.h&gt;
+#include "mini_lib.h"
+
+int main(void)
+{
+    MYFILE *f = mini_fopen("essai.txt", 'r');
+    if (f == NULL) {
+        mini_perror("essai.txt");
+        fflush(stdout);
+        mini_exit(1);
+    }
+    char t[8];
+    ssize_t n = mini_fread(t, 1, 7, f);    /* 7 octets */
+    if (n &lt; 0) {
+        mini_perror("mini_fread");
+        fflush(stdout);
+        mini_exit(1);
+    }
+    t[n] = '\0';
+    printf("%s\n", t);                     /* bonjour */
+
+    char u[4];
+    n = mini_fread(u, 1, 3, f);            /* 3 de plus : la suite */
+    if (n &lt; 0) {
+        fflush(stdout);
+        mini_exit(1);
+    }
+    u[n] = '\0';
+    printf("[%s]\n", u);                   /* [ le] */
+    fflush(stdout);   /* vider le tampon de printf : _exit ne le fait pas ! */
+    mini_exit(0);
+}</code></pre></div>
+  <p>Vérifié avec strace : lire 7 puis 3 octets de <code>essai.txt</code> ne fait qu'<b>un seul</b> <code>read(3, ..., 2048)</code>, qui retourne 17.</p>
+
+  <h3>Exercices 26 et 27 · mini_fwrite et mini_fflush</h3>
+  <div class="code"><div class="code-bar"><span>mini_io.c · mini_fflush</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 27 : forcer l'écriture du tampon */
+int mini_fflush(MYFILE *file)
+{
+    if (file-&gt;buffer_write == NULL || file-&gt;ind_write &lt;= 0)
+        return 0;
+    int r = mini_write_all(file-&gt;fd, file-&gt;buffer_write, (size_t)file-&gt;ind_write);
+    file-&gt;ind_write = 0;
+    return r == 0 ? 0 : -1;
+}</code></pre></div>
+  <div class="code"><div class="code-bar"><span>mini_io.c · mini_fwrite (avec la correction de l'exercice 32 au début)</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 26 (+ Ex. 27.3 et Ex. 32) : écriture avec tampon */
+ssize_t mini_fwrite(const void *buffer, size_t size_element, size_t number_element, MYFILE *file)
+{
+    if (size_element != 0 &amp;&amp; number_element &gt; SIZE_MAX / size_element)
+        return -1;
+    size_t n = size_element * number_element;
+
+    /* Ex. 32 : des octets ont été lus d'avance mais pas donnés ?
+       Le noyau est trop loin : reculer d'autant avant d'écrire. */
+    if (file-&gt;ind_read != -1 &amp;&amp; file-&gt;ind_read &lt; file-&gt;lus) {
+        if (lseek(file-&gt;fd, -(file-&gt;lus - file-&gt;ind_read), SEEK_CUR) == -1)
+            return -1;
+        file-&gt;ind_read = 0;                   /* vider le tampon de lecture */
+        file-&gt;lus = 0;
+    }
+
+    if (file-&gt;ind_write == -1) {              /* 1er appel : réserver */
+        file-&gt;buffer_write = mini_calloc(1, IOBUFFER_SIZE);
+        if (file-&gt;buffer_write == NULL)
+            return -1;
+        file-&gt;ind_write = 0;
+    }
+
+    const char *src = buffer;
+    for (size_t i = 0; i &lt; n; i++) {
+        file-&gt;buffer_write[file-&gt;ind_write] = src[i];
+        file-&gt;ind_write++;
+        if (file-&gt;ind_write == IOBUFFER_SIZE) {   /* plein : on vide */
+            if (mini_fflush(file) == -1)
+                return -1;
+        }
+    }
+    return (ssize_t)n;
+}</code></pre></div>
+  <p>Si tu fais l'exercice 26 avant le 32, écris d'abord <code>mini_fwrite</code> sans le bloc <code>lseek</code> du début : il n'est utile qu'en mode <code>'b'</code>.</p>
+
+  <h3>Exercice 28 · tout vider à la sortie</h3>
+  <p>Voir <code>mini_exit</code> en <a href="#tp-mem">Partie 1</a> : boucle sur <code>myfile_list</code> avec <code>mini_fflush</code> sur chaque fichier. Vérifié : deux <code>mini_fwrite</code> sans <code>mini_fflush</code> donnent un seul <code>write</code> de 17 octets au moment de <code>mini_exit</code>.</p>
+
+  <h3>Exercice 29 · mini_fclose : l'ordre compte</h3>
+  <ol class="steps">
+    <li><span><code>mini_fflush</code> pendant que le descripteur est encore ouvert.</span></li>
+    <li><span>Retirer la fiche de la liste : soit c'est la première (la liste commence alors à la suivante), soit on cherche la précédente et on la fait pointer sur la suivante.</span></li>
+    <li><span><code>close(file-&gt;fd)</code>.</span></li>
+    <li><span><code>mini_free</code> des deux tampons puis de la fiche.</span></li>
+  </ol>
+<pre class="tree">  avant : myfile_list → [A] → [B] → [C] → NULL      on ferme B
+  après : myfile_list → [A] ────────→ [C] → NULL      (A-&gt;next = B-&gt;next)</pre>
+  <div class="code"><div class="code-bar"><span>mini_io.c · mini_fclose</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 29 : l'ORDRE compte */
+int mini_fclose(MYFILE *file)
+{
+    int r1 = mini_fflush(file);               /* 1. vider tant que fd est ouvert */
+
+    if (myfile_list == file) {                /* 2. retirer de la liste */
+        myfile_list = file-&gt;next;
+    } else {
+        MYFILE *prec = myfile_list;
+        while (prec != NULL &amp;&amp; prec-&gt;next != file)
+            prec = prec-&gt;next;
+        if (prec != NULL)
+            prec-&gt;next = file-&gt;next;          /* le précédent saute par-dessus */
+    }
+
+    int r2 = close(file-&gt;fd);                 /* 3. fermer */
+    mini_free(file-&gt;buffer_read);             /* 4. libérer (mini_free(NULL) ne fait rien) */
+    mini_free(file-&gt;buffer_write);
+    mini_free(file);
+    return (r1 == -1 || r2 == -1) ? -1 : 0;   /* 5. */
+}</code></pre></div>
+
+  <h3>Exercices 30 et 31 · caractère par caractère et ligne par ligne</h3>
+  <div class="code"><div class="code-bar"><span>mini_io.c · mini_fputc et mini_fgetc</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 30 */
+int mini_fputc(MYFILE *file, char c)
+{
+    return mini_fwrite(&amp;c, 1, 1, file) == 1 ? 0 : -1;
+}
+
+int mini_fgetc(MYFILE *file)
+{
+    unsigned char c;                          /* 0 à 255 */
+    ssize_t r = mini_fread(&amp;c, 1, 1, file);
+    if (r == -1)
+        return -2;                            /* erreur */
+    if (r == 0)
+        return MINI_EOF;                      /* -1 : fin du fichier */
+    return c;
+}</code></pre></div>
+  <p>Vérifié : 5000 <code>mini_fputc</code> donnent seulement <b>3 write</b> (2048 + 2048 + 904 à la sortie). Un octet 0xFF est bien relu comme 255, puis <code>MINI_EOF</code>.</p>
+  <div class="code"><div class="code-bar"><span>mini_io.c · mini_getline</span><button type="button" class="copy">Copier</button></div><pre><code>/* Ex. 31 : une ligne sans le '\n', terminée par '\0' */
+ssize_t mini_getline(MYFILE *file, char *buf, size_t size)
+{
+    size_t ranges = 0;                        /* caractères rangés dans buf */
+    size_t lus = 0;                           /* caractères lus en tout     */
+    while (1) {
+        int c = mini_fgetc(file);
+        if (c == -2)
+            return -1;                        /* erreur de lecture */
+        if (c == '\n')
+            break;                            /* fin de la ligne */
+        if (c == MINI_EOF) {
+            if (lus == 0)
+                return -1;                    /* plus rien : fichier fini */
+            break;                            /* dernière ligne sans '\n' */
+        }
+        lus++;
+        if (size &gt; 0 &amp;&amp; ranges &lt; size - 1)    /* garder une case pour '\0' */
+            buf[ranges++] = (char)c;
+        /* sinon : on continue à lire sans ranger (ligne coupée) */
+    }
+    if (size &gt; 0)
+        buf[ranges] = '\0';
+    return (ssize_t)ranges;
+}</code></pre></div>
+
+  <h3>Exercice 32 · mode 'b' : lire puis écrire</h3>
+  <p>Fichier <code>abcdefghij</code>, on lit 4 octets puis on écrit <code>ZZ</code>. <b>Sans correction</b> : <code>mini_fread</code> a demandé 2048 octets au noyau, qui en a donné 10 ; pour le noyau tu es à l'octet 10, donc ZZ arrive à la fin : <code>abcdefghijZZ</code>. <b>Avec correction</b> : au début de <code>mini_fwrite</code>, reculer de <code>lus - ind_read</code> (6 octets) avec <code>lseek(fd, -6, SEEK_CUR)</code> et vider le tampon de lecture. Résultat vérifié : <code>abcdZZghij</code>.</p>
+
+  <h3>Exercice 33 · valider</h3>
+  <p><code>make test-lib</code> jusqu'à <code>Bilan : 0 echec(s)</code>, le <code>grep</code> des fonctions interdites qui n'affiche rien, puis la compilation avec <code>-fsanitize=address,undefined</code> sans message <code>ERROR: AddressSanitizer</code>.</p>
+  <details class="answer"><summary>Fichier mini_io.c complet</summary><div>
+    <div class="code"><div class="code-bar"><span>src/mini_lib/mini_io.c</span><button type="button" class="copy">Copier</button></div><pre><code>#include &lt;errno.h&gt;
+#include &lt;fcntl.h&gt;      /* open, O_RDONLY... */
+#include &lt;stdint.h&gt;     /* SIZE_MAX */
+#include &lt;unistd.h&gt;     /* read, write, close, lseek, _exit */
+#include "mini_lib.h"
+
+static MYFILE *myfile_list = NULL;   /* Ex. 23 : liste des fichiers ouverts */
+
+/* FOURNIE dans le squelette (version équivalente) : rappelle write
+   jusqu'à ce que les n octets soient écrits. 0 = OK, -1 = erreur. */
+int mini_write_all(int fd, const void *buf, size_t n)
+{
+    const char *p = buf;
+    while (n &gt; 0) {
+        ssize_t w = write(fd, p, n);
+        if (w == -1) {
+            if (errno == EINTR) continue;
+            return -1;
+        }
+        p += w;
+        n -= (size_t)w;
+    }
+    return 0;
+}
+
+/* Ex. 12, 16, 28 : vider stdout, puis TOUS les fichiers, puis _exit */
+void mini_exit(int code)
+{
+    mini_flush_stdout();                                  /* Ex. 16 */
+    for (MYFILE *f = myfile_list; f != NULL; f = f-&gt;next) /* Ex. 28 */
+        mini_fflush(f);
+    _exit(code);                                          /* l'appel système */
+}
+
+/* Ex. 24 */
+MYFILE *mini_fopen(const char *file, char mode)
+{
+    int options;
+    switch (mode) {
+    case 'r': options = O_RDONLY;                      break;
+    case 'w': options = O_WRONLY | O_CREAT | O_TRUNC;  break;
+    case 'a': options = O_WRONLY | O_CREAT | O_APPEND; break;
+    case 'b': options = O_RDWR;                        break;
+    default:
+        errno = EINVAL;                       /* mode inconnu */
+        return NULL;
+    }
+    int fd = open(file, options, 0644);
+    if (fd == -1)
+        return NULL;                          /* errno déjà rempli par open */
+
+    MYFILE *f = mini_calloc(1, sizeof(MYFILE));
+    if (f == NULL) {
+        close(fd);                            /* ne pas laisser le fichier ouvert */
+        return NULL;
+    }
+    f-&gt;fd = fd;
+    f-&gt;mode = mode;
+    f-&gt;ind_read = -1;                         /* tampons pas encore réservés */
+    f-&gt;ind_write = -1;
+    f-&gt;next = myfile_list;                    /* ajout en TÊTE de liste */
+    myfile_list = f;
+    return f;
+}
+
+/* Ex. 25 : lecture avec tampon */
+ssize_t mini_fread(void *buffer, size_t size_element, size_t number_element, MYFILE *file)
+{
+    if (size_element != 0 &amp;&amp; number_element &gt; SIZE_MAX / size_element)
+        return -1;                            /* protection Ex. 11 */
+    size_t demande = size_element * number_element;
+
+    if (file-&gt;ind_read == -1) {               /* 1er appel : réserver */
+        file-&gt;buffer_read = mini_calloc(1, IOBUFFER_SIZE);
+        if (file-&gt;buffer_read == NULL)
+            return -1;
+        file-&gt;ind_read = 0;
+        file-&gt;lus = 0;                        /* existe mais vide */
+    }
+
+    size_t fait = 0;
+    while (fait &lt; demande) {
+        if (file-&gt;ind_read == file-&gt;lus) {    /* a) tampon épuisé : UN read */
+            ssize_t r = read(file-&gt;fd, file-&gt;buffer_read, IOBUFFER_SIZE);
+            if (r == -1)
+                return -1;
+            if (r == 0)
+                break;                        /* fin du fichier */
+            file-&gt;lus = r;
+            file-&gt;ind_read = 0;
+        }
+        size_t reste = (size_t)(file-&gt;lus - file-&gt;ind_read);   /* b) */
+        size_t n = (reste &lt; demande - fait) ? reste : demande - fait;
+        mini_memcpy((unsigned char *)buffer + fait,             /* c) */
+                    file-&gt;buffer_read + file-&gt;ind_read, n);
+        file-&gt;ind_read += (ssize_t)n;                           /* d) */
+        fait += n;
+    }
+    return (ssize_t)fait;
+}
+
+/* Ex. 27 : forcer l'écriture du tampon */
+int mini_fflush(MYFILE *file)
+{
+    if (file-&gt;buffer_write == NULL || file-&gt;ind_write &lt;= 0)
+        return 0;
+    int r = mini_write_all(file-&gt;fd, file-&gt;buffer_write, (size_t)file-&gt;ind_write);
+    file-&gt;ind_write = 0;
+    return r == 0 ? 0 : -1;
+}
+
+/* Ex. 26 (+ Ex. 27.3 et Ex. 32) : écriture avec tampon */
+ssize_t mini_fwrite(const void *buffer, size_t size_element, size_t number_element, MYFILE *file)
+{
+    if (size_element != 0 &amp;&amp; number_element &gt; SIZE_MAX / size_element)
+        return -1;
+    size_t n = size_element * number_element;
+
+    /* Ex. 32 : des octets ont été lus d'avance mais pas donnés ?
+       Le noyau est trop loin : reculer d'autant avant d'écrire. */
+    if (file-&gt;ind_read != -1 &amp;&amp; file-&gt;ind_read &lt; file-&gt;lus) {
+        if (lseek(file-&gt;fd, -(file-&gt;lus - file-&gt;ind_read), SEEK_CUR) == -1)
+            return -1;
+        file-&gt;ind_read = 0;                   /* vider le tampon de lecture */
+        file-&gt;lus = 0;
+    }
+
+    if (file-&gt;ind_write == -1) {              /* 1er appel : réserver */
+        file-&gt;buffer_write = mini_calloc(1, IOBUFFER_SIZE);
+        if (file-&gt;buffer_write == NULL)
+            return -1;
+        file-&gt;ind_write = 0;
+    }
+
+    const char *src = buffer;
+    for (size_t i = 0; i &lt; n; i++) {
+        file-&gt;buffer_write[file-&gt;ind_write] = src[i];
+        file-&gt;ind_write++;
+        if (file-&gt;ind_write == IOBUFFER_SIZE) {   /* plein : on vide */
+            if (mini_fflush(file) == -1)
+                return -1;
+        }
+    }
+    return (ssize_t)n;
+}
+
+/* Ex. 29 : l'ORDRE compte */
+int mini_fclose(MYFILE *file)
+{
+    int r1 = mini_fflush(file);               /* 1. vider tant que fd est ouvert */
+
+    if (myfile_list == file) {                /* 2. retirer de la liste */
+        myfile_list = file-&gt;next;
+    } else {
+        MYFILE *prec = myfile_list;
+        while (prec != NULL &amp;&amp; prec-&gt;next != file)
+            prec = prec-&gt;next;
+        if (prec != NULL)
+            prec-&gt;next = file-&gt;next;          /* le précédent saute par-dessus */
+    }
+
+    int r2 = close(file-&gt;fd);                 /* 3. fermer */
+    mini_free(file-&gt;buffer_read);             /* 4. libérer (mini_free(NULL) ne fait rien) */
+    mini_free(file-&gt;buffer_write);
+    mini_free(file);
+    return (r1 == -1 || r2 == -1) ? -1 : 0;   /* 5. */
+}
+
+/* Ex. 30 */
+int mini_fputc(MYFILE *file, char c)
+{
+    return mini_fwrite(&amp;c, 1, 1, file) == 1 ? 0 : -1;
+}
+
+int mini_fgetc(MYFILE *file)
+{
+    unsigned char c;                          /* 0 à 255 */
+    ssize_t r = mini_fread(&amp;c, 1, 1, file);
+    if (r == -1)
+        return -2;                            /* erreur */
+    if (r == 0)
+        return MINI_EOF;                      /* -1 : fin du fichier */
+    return c;
+}
+
+/* Ex. 31 : une ligne sans le '\n', terminée par '\0' */
+ssize_t mini_getline(MYFILE *file, char *buf, size_t size)
+{
+    size_t ranges = 0;                        /* caractères rangés dans buf */
+    size_t lus = 0;                           /* caractères lus en tout     */
+    while (1) {
+        int c = mini_fgetc(file);
+        if (c == -2)
+            return -1;                        /* erreur de lecture */
+        if (c == '\n')
+            break;                            /* fin de la ligne */
+        if (c == MINI_EOF) {
+            if (lus == 0)
+                return -1;                    /* plus rien : fichier fini */
+            break;                            /* dernière ligne sans '\n' */
+        }
+        lus++;
+        if (size &gt; 0 &amp;&amp; ranges &lt; size - 1)    /* garder une case pour '\0' */
+            buf[ranges++] = (char)c;
+        /* sinon : on continue à lire sans ranger (ligne coupée) */
+    }
+    if (size &gt; 0)
+        buf[ranges] = '\0';
+    return (ssize_t)ranges;
+}</code></pre></div>
+  </div></details>
+  <div class="callout tip"><b class="t">Types de MYFILE</b><p>Je n'ai pas le vrai <code>mini_lib.h</code>, je l'ai reconstitué d'après le sujet (<code>ind_read</code>, <code>lus</code>, <code>ind_write</code> en <code>ssize_t</code>, tampons en <code>char *</code>). Si les types diffèrent chez toi, garde ceux de ton fichier et ajuste les conversions : le compilateur te dira où.</p></div>
+</section>
+
+<!-- ============ TP README ============ -->
+<section class="chap page-sec" id="tp-readme">
+  <div class="chap-head">
+    <span class="tag">Sujet · 2 points</span>
+    <h2>Les réponses aux questions du sujet</h2>
+    <label class="check"><input type="checkbox" data-done="tp-readme"> Je sais les expliquer</label>
+  </div>
+  <p>Comprends chaque réponse et écris-la <b>avec tes mots</b> dans ton README.txt, en indiquant le numéro de l'exercice comme demandé.</p>
+  <div class="defis">
+    <details class="answer" open><summary>Ex. 2 · sbrk</summary><div><ul class="plain">
+      <li>a) « zone obtenue » = « avant », car <code>sbrk</code> retourne l'<b>ancienne</b> fin du tas, qui est le début des nouveaux octets.</li>
+      <li>b) <code>0x…064 − 0x…000 = 0x64</code> = 6 × 16 + 4 = 100.</li>
+      <li>c) <code>(void *)-1</code> s'affiche <code>0xffffffffffffffff</code> (tous les bits à 1).</li></ul></div></details>
+    <details class="answer"><summary>Ex. 4 · pourquoi remplir de zéros ?</summary><div><p>Une zone réutilisée contient encore les données de son ancien propriétaire (mot de passe, clé, données d'un autre utilisateur…). La donner telle quelle provoque une <b>fuite d'information</b>, et des valeurs imprévisibles dans un programme qui croit avoir une zone vide. <code>calloc</code> promet des zéros.</p></div></details>
+    <details class="answer"><summary>Ex. 5 · que fait vraiment free ?</summary><div><ul class="plain">
+      <li>a) La zone est seulement notée disponible pour un prochain <code>malloc</code> du même programme ; le tas ne rétrécit pas en général.</li>
+      <li>b) Non : <code>sbrk</code> ne fait que déplacer la fin du tas. B est au milieu, entre A et C ; seule la dernière zone (C) pourrait être rendue en reculant la fin.</li></ul></div></details>
+    <details class="answer"><summary>Ex. 8 · double libération et effacement</summary><div><ul class="plain">
+      <li>a) Avec notre fonction, le 2e <code>mini_free</code> remet <code>status</code> à 0 une deuxième fois, sans erreur visible. C'est grave si la zone a été redonnée entre-temps : on libère alors la zone de quelqu'un d'autre, qui pourra être attribuée deux fois. Dans la vraie libc, la double libération casse les structures internes et peut être exploitée par un attaquant.</li>
+      <li>b) Si la zone contenait un mot de passe et qu'on la marque libre sans l'effacer, le prochain qui la reçoit (ou un débordement) peut le lire. On efface donc avec <code>mini_memset</code> avant de mettre <code>status</code> à 0.</li></ul></div></details>
+    <details class="answer"><summary>Ex. 9 · remettre à zéro une zone réutilisée</summary><div><p>Sinon le nouveau propriétaire verrait les anciennes données du précédent (fuite d'information), et la promesse de <code>calloc</code> (zone remplie de zéros) ne serait plus tenue.</p></div></details>
+    <details class="answer"><summary>Ex. 10 · prédire c, et les octets en plus</summary><div><p>c = a : la zone de a est libre et 50 ≤ 100 (first fit). b − a = 0x90 = 144 octets pour 100 demandés : devant chaque zone il y a sa <b>fiche</b> (<code>sizeof(struct malloc_element)</code> = 32 octets sur une machine 64 bits : 8 + 8 + 4 (+4 de remplissage) + 8). 32 + 100 = 132 ; 144 si la taille est arrondie au multiple de 16 (100 → 112).</p><p><b>strace</b> : la demande de c ne provoque <b>aucun</b> <code>brk</code>, car la zone de a est réutilisée.</p></div></details>
+    <details class="answer"><summary>Ex. 12 · exit et _exit</summary><div><p><code>_exit</code> (<code>man 2 _exit</code>) est l'appel système : il termine tout de suite, et sa page dit que les flux stdio ne sont pas vidés. <code>exit</code> (<code>man 3 exit</code>) est une fonction de la libc : elle appelle les fonctions enregistrées avec <code>atexit</code>, <b>vide et ferme les tampons stdio</b>, puis appelle <code>_exit</code>.</p></div></details>
+    <details class="answer"><summary>Ex. 15 · le texte qui manque</summary><div><ul class="plain">
+      <li>a) « fin sans retour » est resté dans le tampon en mémoire : pas de <code>'\n'</code>, tampon pas plein, et <code>_exit</code> ne vide rien.</li>
+      <li>b) « sans retour a la ligne, » s'affiche car il était encore dans le tampon quand un <code>'\n'</code> est arrivé (<code>mini_printf("\n")</code>), ce qui a vidé tout le tampon d'un coup.</li></ul></div></details>
+    <details class="answer"><summary>Ex. 16 · les 4 write</summary><div><p>write 1 = <code>"ligne 1\n"</code> ; write 2 = <code>"ligne 2\n"</code> ; write 3 = les 3 appels <code>"sans retour a la ligne, "</code> + <code>"suite de la ligne"</code> + <code>"\n"</code> (42 octets) ; write 4 = <code>"fin sans retour"</code>, dû à <code>mini_exit</code>. Sans tampon (un write par appel) : 6 write. Avec un write par caractère, ce serait autant de write que de caractères.</p></div></details>
+    <details class="answer"><summary>Ex. 18 · saisie trop longue, ligne vide</summary><div><ul class="plain">
+      <li>Avant correction : <code>read</code> remplit les 8 cases sans <code>'\0'</code>. <code>mini_printf</code> continue après le tableau, dans une mémoire qui ne lui appartient pas, jusqu'à trouver un 0 par hasard : caractères bizarres, différents à chaque fois, voire plantage.</li>
+      <li>3. La ligne vide après « Bonjour Bob » : <code>read</code> rend la ligne <b>avec</b> le <code>'\n'</code> tapé (« Bob\n »), puis le programme affiche encore <code>"\n"</code>.</li></ul></div></details>
+    <details class="answer"><summary>Ex. 20 · défauts de strcpy et strlen</summary><div><ul class="plain">
+      <li>a) Copier 21 caractères + <code>'\0'</code> dans 8 cases écrit 14 octets après la fin du tableau : <b>débordement de tampon</b>, d'autres variables sont écrasées, le programme peut planter (« stack smashing detected ») ou être détourné par un attaquant.</li>
+      <li>b) Sans <code>'\0'</code>, <code>essai_strlen</code> continue en mémoire jusqu'à tomber par hasard sur un octet nul : longueur fausse, ou erreur de segmentation.</li>
+      <li>c) Non : un <code>int</code> va jusqu'à 2 147 483 647. Au-delà, le compteur déborde (comportement indéfini, longueur négative). D'où <code>size_t</code>.</li></ul></div></details>
+    <details class="answer"><summary>Ex. 21 · pourquoi atoi est dangereuse</summary><div><p><code>atoi("bonjour")</code> retourne 0 et <code>atoi("4x")</code> retourne 4 sans signaler d'erreur : le programme ne peut pas distinguer une vraie saisie « 0 » d'une saisie invalide, et continue avec une valeur fausse (taille, indice, montant…). <code>mini_atoi</code> retourne -1 dans ces cas.</p></div></details>
+    <details class="answer"><summary>Ex. 22 · erreur 9</summary><div><p><code>errno 9</code> = <b>EBADF</b>, « Bad file descriptor » : le descripteur 99 n'est pas ouvert.</p></div></details>
+    <details class="answer"><summary>Ex. 26 · le fichier est vide</summary><div><p>Les 17 octets sont dans le tampon d'écriture, qui n'est pas plein (2048), et <code>mini_exit</code> (à ce stade) ne vide que stdout avant <code>_exit</code> : les données sont perdues. Même phénomène qu'à l'exercice 15.</p></div></details>
+    <details class="answer"><summary>Ex. 28 · plantage avec des données en tampon</summary><div><p>Un programme qui plante (erreur de segmentation) est tué par le noyau sans passer par <code>mini_exit</code> : tout ce qui attendait dans les tampons est perdu, sans aucun message.</p></div></details>
+    <details class="answer"><summary>Ex. 29 · l'ordre de mini_fclose</summary><div><ul class="plain">
+      <li>Vider avant de fermer : <code>mini_fflush</code> fait un <code>write</code> sur <code>fd</code>, qui doit encore être ouvert. Après <code>close</code>, le write échouerait (EBADF) et les données seraient perdues.</li>
+      <li>Retirer de la liste avant de libérer : sinon la liste pointerait encore sur une fiche libérée, que <code>mini_exit</code> parcourrait ensuite (fiche effacée ou déjà redonnée à quelqu'un d'autre) : comportement imprévisible, plantage ou écriture dans un mauvais descripteur.</li></ul></div></details>
+    <details class="answer"><summary>Ex. 30 · pourquoi mini_fgetc retourne un int</summary><div><p>Elle doit pouvoir retourner 256 octets différents (0 à 255) <b>plus</b> MINI_EOF (-1) <b>plus</b> -2 pour l'erreur : 258 valeurs. Un <code>char</code> n'en a que 256 : l'octet 0xFF et EOF seraient confondus.</p></div></details>
+    <details class="answer"><summary>Ex. 32 · où ZZ est-il écrit ?</summary><div><p>Sans correction, à la fin du fichier : <code>abcdefghijZZ</code>. <code>mini_fread</code> a lu tout le fichier d'avance (10 octets), donc la position du noyau est 10, pas 4. On corrige en reculant de <code>lus - ind_read</code> avec <code>lseek(fd, -(lus - ind_read), SEEK_CUR)</code> : <code>abcdZZghij</code>.</p></div></details>
+  </div>
+</section>
 
 <!-- ============ MAN ============ -->
 <section class="chap page-sec" id="man">
@@ -1211,171 +2501,6 @@ exit(EXIT_FAILURE);</code></pre></div>
   <div class="callout trap"><b class="t">Piège</b><p>Faire le <code>dup2</code> dans le père : le shell lui-même écrirait ensuite son prompt dans le fichier. La redirection se fait <b>toujours dans le fils</b>, entre <code>fork</code> et <code>exec</code>.</p></div>
 </section>
 
-<!-- ============ CH9 ============ -->
-<section class="chap page-sec" id="ch9">
-  <div class="chap-head">
-    <span class="tag">TP Mini-GLIBC</span>
-    <h2>Recoder malloc, printf et fopen avec des appels système</h2>
-    <label class="check"><input type="checkbox" data-done="ch9"> Je maîtrise</label>
-  </div>
-  <div class="manref"><b>Dans man :</b> <code>man 2 brk</code> <code>man 2 _exit</code> <code>man 2 open</code> <code>man 2 read</code> <code>man 2 write</code> <code>man 2 chmod</code> <code>man 2 symlink</code> <code>man 2 rename</code> <code>man 2 unlink</code> <code>man 2 chdir</code></div>
-  <h3>En deux phrases</h3>
-  <p>Les fonctions de la libc (<code>calloc</code>, <code>printf</code>, <code>fopen</code>…) sont construites au-dessus des appels système (<code>sbrk</code>, <code>write</code>, <code>open</code>…). Leur astuce principale : un <b>tampon</b> en mémoire, pour faire peu d'appels système, qui coûtent cher.</p>
-  <h3>Mémoire : sbrk et une liste chaînée</h3>
-  <ol class="steps">
-    <li><span><code>sbrk(n)</code> agrandit le tas de n octets et renvoie l'<b>ancienne</b> fin du tas, qui est donc le début de la nouvelle zone. Échec : <code>(void*)-1</code>.</span></li>
-    <li><span>On garde une liste de toutes les zones données (adresse, taille, libre ou utilisée).</span></li>
-    <li><span><code>mini_free</code> ne rend rien au système : elle marque la zone libre (exo 6 : le vrai <code>free</code> non plus, en général).</span></li>
-    <li><span><code>mini_calloc</code> réutilise d'abord une zone libre assez grande, sinon appelle <code>sbrk</code>. Elle remet tout à zéro, car une zone réutilisée contient les anciennes données (exo 5 : sécurité et valeurs prévisibles).</span></li>
-  </ol>
-  <div class="code"><div class="code-bar"><span>mini_memory.c · exercices 4 à 11</span><button type="button" class="copy">Copier</button></div><pre><code>#include &lt;unistd.h&gt;    // sbrk, _exit
-
-typedef struct malloc_element {
-    void *zone;                        // adresse de la zone donnée à l'utilisateur
-    int taille;                        // size_element * number_element
-    int statut;                        // 0 = libre, 1 = utilisée
-    struct malloc_element *next_malloc;// élément suivant (NULL = fin)
-} malloc_element;
-
-malloc_element *malloc_list = NULL;    // la liste est vide au départ
-
-void *mini_calloc(int size_element, int number_element) {
-    int taille = size_element * number_element;
-    if (taille &lt;= 0) return NULL;
-
-    // 1) Chercher une zone LIBRE assez grande pour la réutiliser
-    for (malloc_element *e = malloc_list; e != NULL; e = e-&gt;next_malloc) {
-        if (e-&gt;statut == 0 &amp;&amp; e-&gt;taille &gt;= taille) {
-            e-&gt;statut = 1;
-            char *p = e-&gt;zone;
-            for (int i = 0; i &lt; taille; i++) p[i] = '\0';  // remise à zéro
-            return e-&gt;zone;
-        }
-    }
-    // 2) Sinon : agrandir le tas avec sbrk (renvoie l'ANCIENNE fin du tas)
-    char *p = sbrk(taille);
-    if (p == (void *)-1) return NULL;  // échec de sbrk
-    for (int i = 0; i &lt; taille; i++) p[i] = '\0';  // calloc = mémoire à 0
-
-    // 3) Mémoriser la zone dans la liste (l'élément aussi vient de sbrk)
-    malloc_element *e = sbrk(sizeof(malloc_element));
-    if (e == (void *)-1) return NULL;
-    e-&gt;zone = p;
-    e-&gt;taille = taille;
-    e-&gt;statut = 1;
-    e-&gt;next_malloc = malloc_list;      // ajout en tête de liste
-    malloc_list = e;
-    return p;
-}
-
-void mini_free(void *ptr) {
-    // On ne rend RIEN au système : on marque juste la zone comme libre
-    for (malloc_element *e = malloc_list; e != NULL; e = e-&gt;next_malloc)
-        if (e-&gt;zone == ptr) { e-&gt;statut = 0; return; }
-}</code></pre></div>
-  <h3>mini_printf : écriture tamponnée</h3>
-  <div class="code"><div class="code-bar"><span>mini_string.c · exercices 15 à 18</span><button type="button" class="copy">Copier</button></div><pre><code>#include &lt;unistd.h&gt;    // write
-
-#define BUF_SIZE 1024
-char *buffer = NULL;   // le tampon
-int ind = -1;          // -1 = tampon pas encore alloué
-
-void mini_printf(char *msg) {
-    if (ind == -1) {                         // premier appel : allocation
-        buffer = mini_calloc(sizeof(char), BUF_SIZE);
-        ind = 0;
-    }
-    for (int i = 0; msg[i] != '\0'; i++) {
-        buffer[ind++] = msg[i];              // on remplit le tampon
-        if (ind == BUF_SIZE || msg[i] == '\n') {
-            write(STDOUT_FILENO, buffer, ind);   // plein ou '\n' : on vide
-            ind = 0;
-        }
-    }
-}
-
-void mini_exit(void) {
-    // Problème de l'exo 17 : un texte SANS '\n' reste dans le tampon
-    // -&gt; on le vide avant de quitter
-    if (ind &gt; 0) write(STDOUT_FILENO, buffer, ind);
-    _exit(0);                                // appel système brut
-}</code></pre></div>
-  <div class="callout okc"><b class="t">Exos 17-18 et 34</b><p>Un texte sans <code>'\n'</code> reste dans le tampon, et <code>_exit</code> quitte sans le vider : rien ne s'affiche. On corrige dans <code>mini_exit</code> en vidant le tampon (et en appelant <code>mini_fflush</code> sur chaque fichier ouvert). <code>strace ./prog</code> montre bien un seul <code>write</code> par ligne.</p></div>
-  <h3>Sécurité des fonctions de chaînes (exo 22)</h3>
-  <p><code>mini_strcpy(s, d)</code> copie sans connaître la taille de <code>d</code> : débordement de tampon possible (buffer overflow), donc écrasement de la mémoire voisine. Correction : passer la taille, <code>mini_strncpy(s, d, taille_d)</code>, copier au plus <code>taille_d - 1</code> caractères et toujours finir par <code>'\0'</code>. Même chose pour <code>mini_scanf</code> (exo 20) : si on lit exactement <code>size_buffer</code> caractères, il n'y a plus de place pour le <code>'\0'</code>, donc lire au plus <code>size_buffer - 1</code>.</p>
-  <h3>MYFILE : lecture tamponnée</h3>
-  <div class="code"><div class="code-bar"><span>mini_io.c · exercices 27 à 29</span><button type="button" class="copy">Copier</button></div><pre><code>#include &lt;fcntl.h&gt;
-#include &lt;unistd.h&gt;
-
-#define IOBUFFER_SIZE 2048
-
-typedef struct MYFILE {
-    int fd;
-    void *buffer_read;
-    void *buffer_write;
-    int ind_read;          // -1 = buffer pas encore alloué
-    int ind_write;
-    int nb_read;           // (ajout perso) nb d'octets valides dans buffer_read
-} MYFILE;
-
-MYFILE *mini_fopen(char *file, char mode) {
-    int flags;
-    switch (mode) {
-        case 'r': flags = O_RDONLY;                      break;
-        case 'w': flags = O_WRONLY | O_CREAT | O_TRUNC;  break;
-        case 'b': flags = O_RDWR   | O_CREAT;            break;
-        case 'a': flags = O_WRONLY | O_CREAT | O_APPEND; break;
-        default:  return NULL;                           // mode inconnu
-    }
-    int fd = open(file, flags, 0644);
-    if (fd == -1) return NULL;
-
-    MYFILE *f = mini_calloc(sizeof(MYFILE), 1);
-    f-&gt;fd = fd;
-    f-&gt;buffer_read = NULL;  f-&gt;ind_read = -1;
-    f-&gt;buffer_write = NULL; f-&gt;ind_write = -1;
-    return f;
-}
-
-int mini_fread(void *buffer, int size_element, int number_element, MYFILE *f) {
-    if (f-&gt;ind_read == -1) {                     // premier appel
-        f-&gt;buffer_read = mini_calloc(1, IOBUFFER_SIZE);
-        f-&gt;ind_read = 0;
-        f-&gt;nb_read = 0;
-    }
-    char *dst = buffer, *src = f-&gt;buffer_read;
-    int voulu = size_element * number_element, copie = 0;
-
-    while (copie &lt; voulu) {
-        if (f-&gt;ind_read == f-&gt;nb_read) {             // buffer épuisé -&gt; UN read
-            f-&gt;nb_read = read(f-&gt;fd, src, IOBUFFER_SIZE);
-            if (f-&gt;nb_read == -1) return -1;     // erreur
-            if (f-&gt;nb_read == 0) break;              // fin de fichier
-            f-&gt;ind_read = 0;
-        }
-        dst[copie++] = src[f-&gt;ind_read++];       // copie octet par octet
-    }
-    return copie;                                // nb de caractères lus
-}</code></pre></div>
-  <p><b>mini_fwrite</b> marche en miroir : on copie dans <code>buffer_write</code>, et on ne fait le <code>write</code> que quand il est plein. <b>mini_fflush</b> écrit ce qui reste (<code>ind_write</code> octets) et remet l'index à 0. <b>mini_fclose</b> = <code>mini_fflush</code> + retirer de la liste des fichiers ouverts + <code>close</code>.</p>
-  <h3>Commandes système : quel appel pour quoi ?</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Commande</th><th>Appel(s) clé(s)</th></tr></thead>
-    <tbody>
-      <tr><td>mini_touch, mini_clean</td><td><code>open(f, O_WRONLY|O_CREAT, 0644)</code> ; clean ajoute <code>O_TRUNC</code></td></tr>
-      <tr><td>mini_cat, mini_cp</td><td>boucle <code>read</code> / <code>write</code></td></tr>
-      <tr><td>mini_ls</td><td><code>opendir</code>, <code>readdir</code>, <code>lstat</code> (chapitre 2)</td></tr>
-      <tr><td>mini_chmod 755 f</td><td><code>chmod(f, strtol("755", NULL, 8))</code> : le droit est en <b>octal</b></td></tr>
-      <tr><td>mini_ln</td><td><code>symlink(src, dest)</code></td></tr>
-      <tr><td>mini_mkdir, mini_rmdir</td><td><code>mkdir(d, 0755)</code>, <code>rmdir(d)</code> (vérifier <code>S_ISDIR</code> avant)</td></tr>
-      <tr><td>mini_mv</td><td><code>rename(src, dest)</code></td></tr>
-      <tr><td>mini_rm</td><td><code>lstat</code> + <code>S_ISREG</code>, puis <code>unlink(f)</code></td></tr>
-      <tr><td>mini_cd (commande interne du shell)</td><td><code>chdir(dir)</code> dans le <b>père</b>, sinon seul le fils change de dossier</td></tr>
-      <tr><td>mini_export</td><td><code>putenv</code> ou <code>setenv</code> dans le père</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
 <!-- ============ MEMO ============ -->
 <section class="chap page-sec" id="memo">
   <div class="chap-head"><h2>Antisèche des fonctions</h2><span class="src">retour en cas d'erreur entre parenthèses</span></div>
@@ -1524,8 +2649,8 @@ if (WIFEXITED(status)) printf("code %d\n", WEXITSTATUS(status));</code></pre></d
     [2026,10,29,"Ch. 8","Mini-shell complet avec > et >>."],
     [2026,10,30,"Ch. 9","sbrk, tampons, mini_printf, MYFILE."],
     [2026,11,1,"QCM blanc n°1","QCM blanc chronométré + les 14 défis man. Revoir les erreurs."],
-    [2026,11,2,"QCM blanc n°2","Un 2e QCM blanc, antisèche, pièges. Dormir tôt."],
-    [2026,11,3,"Examen","Doute sur une question ? Vérifie dans man avant de cocher."]
+    [2026,11,2,"Sujet TP 1","Pages P1, P2, P3 et README, puis la checklist. Dormir tôt."],
+    [2026,11,3,"Examen","make test-lib après chaque fonction. Doute ? man."]
   ];
   const fmt = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short" });
   const grid = document.getElementById("plan-grid");
@@ -1598,8 +2723,8 @@ if (WIFEXITED(status)) printf("code %d\n", WEXITSTATUS(status));</code></pre></d
     ["ch7","Quelle fonction cherche la commande dans le PATH ?",["execv","execve","execvp","execl"],2,"Le p de execvp/execlp = PATH. Les autres demandent le chemin complet, ex. /bin/ls."],
     ["ch8","Après dup2(fd, STDOUT_FILENO) :",["fd est fermé","Le descripteur 1 pointe vers le même fichier que fd","Le fichier est copié","stdout est fermé définitivement"],1,"dup2 ferme d'abord le 1 si besoin, puis en fait une copie de fd. On peut ensuite fermer fd."],
     ["ch8","Dans un mini-shell, où faire la redirection > fichier ?",["Dans le père avant fork","Dans le fils, entre fork et exec","Dans le père après wait","Dans la commande lancée"],1,"Dans le fils, pour que seule la commande soit redirigée et pas le shell."],
-    ["ch9","Que renvoie sbrk(100) ?",["La nouvelle fin du tas","L'ancienne fin du tas, donc le début de la nouvelle zone","100","Toujours NULL"],1,"sbrk renvoie l'ancienne valeur du « break ». Échec : (void*)-1."],
-    ["ch9","mini_printf(\"Bonjour\") puis mini_exit() avec _exit : pourquoi rien ne s'affiche ?",["write est cassé","Le texte sans \\n reste dans le tampon et _exit ne le vide pas","_exit efface l'écran","Le tampon n'est pas alloué"],1,"Il faut vider le tampon dans mini_exit avant _exit. C'est exactement la différence entre exit (vide les tampons stdio) et _exit."]
+    ["tp","Que renvoie sbrk(100) ?",["La nouvelle fin du tas","L'ancienne fin du tas, donc le début de la nouvelle zone","100","Toujours NULL"],1,"sbrk renvoie l'ancienne valeur du « break ». Échec : (void*)-1."],
+    ["tp","mini_printf(\"Bonjour\") puis mini_exit() avec _exit : pourquoi rien ne s'affiche ?",["write est cassé","Le texte sans \\n reste dans le tampon et _exit ne le vide pas","_exit efface l'écran","Le tampon n'est pas alloué"],1,"Il faut vider le tampon dans mini_exit avant _exit. C'est exactement la différence entre exit (vide les tampons stdio) et _exit."]
   ,
     ["man","Dans quelle section du man est documenté read() ?",["1","2","3","7"],1,"read est un appel système : section 2. man 2 read."],
     ["man","Tu tapes « man printf ». Qu'est-ce qui s'affiche ?",["La fonction C printf","La commande shell printf, section 1","Une erreur","La liste des sections"],1,"Sans numéro, man prend la première section trouvée : printf(1). Pour la fonction C : man 3 printf."],
@@ -1624,9 +2749,26 @@ if (WIFEXITED(status)) printf("code %d\n", WEXITSTATUS(status));</code></pre></d
     ["ch4","Les descripteurs 0, 1 et 2 sont :",["stdin, stdout, stderr","stdout, stdin, stderr","réservés au noyau","les 3 premiers fichiers ouverts par le programme"],0,"0 = entrée standard, 1 = sortie standard, 2 = sortie d'erreur. STDIN_FILENO, STDOUT_FILENO, STDERR_FILENO."],
     ["ch4","creat(f, 0644) est équivalent à :",["open(f, O_RDONLY)","open(f, O_CREAT|O_WRONLY|O_TRUNC, 0644)","open(f, O_CREAT|O_APPEND, 0644)","open(f, O_RDWR|O_CREAT, 0644)"],1,"C'est écrit dans man 2 open, partie creat()."],
     ["ch7","Après un execve réussi, les descripteurs ouverts :",["Sont tous fermés","Restent ouverts (sauf ceux marqués close-on-exec)","Sont remis à 0, 1, 2","Sont dupliqués"],1,"C'est ce qui permet la redirection : dup2 avant exec, la commande hérite du descripteur 1 redirigé."],
-    ["ch7","Le fils obtenu par fork a-t-il les variables d'environnement du père ?",["Non, il repart d'un environnement vide","Oui, une copie","Seulement PATH","Seulement s'il appelle getenv"],1,"Le fils reçoit une copie de toute la mémoire, environnement compris. Une modification dans le fils ne touche pas le père."]
+    ["ch7","Le fils obtenu par fork a-t-il les variables d'environnement du père ?",["Non, il repart d'un environnement vide","Oui, une copie","Seulement PATH","Seulement s'il appelle getenv"],1,"Le fils reçoit une copie de toute la mémoire, environnement compris. Une modification dans le fils ne touche pas le père."],
+    ["tp","Dans mini_calloc, pourquoi un seul sbrk pour la fiche ET la zone ?",["C'est plus rapide","malloc est interdit : il faut bien obtenir la mémoire de la fiche quelque part","sbrk ne peut être appelé qu'une fois","Pour aligner la zone"],1,"La fiche occupe de la mémoire et on n'a pas le droit d'appeler malloc : on la place juste devant la zone, dans le même sbrk."],
+    ["tp","Pourquoi écrire e->zone = (char *)p + sizeof(struct malloc_element) ?",["Le C interdit les calculs sur un void * ; un char fait 1 octet, donc on avance d'octets exacts","Pour convertir en chaîne","Parce que zone est un char *","Pour éviter un warning d'alignement"],0,"Sur un char *, + n avance de n octets. Sur un void *, le calcul n'est pas autorisé en C standard."],
+    ["tp","Comment détecter que size_element * number_element dépasse SIZE_MAX ?",["Tester le résultat après la multiplication","number_element > SIZE_MAX / size_element, avant de multiplier","Utiliser un int","Ce n'est pas possible"],1,"Après coup le résultat est déjà faux. La division, elle, ne déborde jamais (on a d'abord refusé size_element == 0)."],
+    ["tp","Dans mini_calloc, on écrit mini_memset(p, 0, taille) au lieu de mini_memset(e->zone, 0, taille). Conséquence ?",["Aucune","On efface la fiche qu'on vient de remplir et on déborde de 32 octets dans la zone","La zone n'est pas allouée","sbrk échoue"],1,"p est le début de la fiche, pas de la zone. Le sujet le signale à l'exercice 7.3e."],
+    ["tp","mini_printf vide son tampon quand :",["À chaque appel","Le tampon est plein ou elle vient de ranger un '\\n'","Seulement dans mini_exit","Toutes les 1024 secondes"],1,"Ce sont les deux seuls cas de l'exercice 14. Le reste est vidé par mini_exit (exercice 16)."],
+    ["tp","Avec char nom[8], combien d'octets au plus mini_scanf demande-t-elle à read ?",["8","7","9","Autant que l'utilisateur tape"],1,"size_buffer - 1 = 7, pour garder une case pour le '\\0'. Maximilien devient Maximil."],
+    ["tp","mini_strlcpy(t, \"bonjour tout le monde\", 8) retourne :",["7","8","21","-1"],2,"Toujours la longueur de src (21). Comme 21 >= 8, l'appelant sait que la chaîne a été coupée ; t contient bonjour."],
+    ["tp","Pourquoi mini_strcmp compare-t-elle des unsigned char ?",["Pour aller plus vite","Un char peut être négatif : les lettres accentuées (code > 127) passeraient avant 'a'","Parce que strcmp l'exige dans man","Pour éviter le '\\0'"],1,"En unsigned char, chaque caractère vaut 0 à 255 et l'ordre redevient correct."],
+    ["tp","Pourquoi mini_perror n'utilise-t-elle pas mini_printf ?",["mini_printf est interdite","Un message d'erreur doit sortir tout de suite sur le descripteur 2, sans attendre dans un tampon","mini_printf ne sait pas afficher les nombres","Par habitude"],1,"On écrit directement avec mini_write_all sur STDERR_FILENO, après avoir sauvé errno en première ligne."],
+    ["tp","Options open pour le mode 'b' de mini_fopen dans ce sujet :",["O_RDWR | O_CREAT","O_RDWR","O_WRONLY | O_APPEND","O_RDONLY | O_WRONLY"],1,"Le tableau de l'exercice 24 donne O_RDWR seul pour 'b'."],
+    ["tp","Dans mini_fopen, open réussit mais mini_calloc échoue. Que faire ?",["Retourner NULL","close(fd) puis retourner NULL","Retourner fd","Appeler mini_exit"],1,"Sinon le fichier resterait ouvert pour rien (fuite de descripteur)."],
+    ["tp","On lit 7 octets puis 3 avec mini_fread. Combien de read voit-on avec strace sur ce fichier ?",["2","1, de 2048 octets demandés","10","0"],1,"Le premier mini_fread remplit le tampon d'un coup ; le second est servi depuis le tampon."],
+    ["tp","5000 mini_fputc dans un fichier, puis mini_exit. Combien de write ?",["5000","3","1","2"],1,"2048 + 2048 quand le tampon est plein, puis 904 au moment de mini_exit."],
+    ["tp","Ordre correct dans mini_fclose :",["close, fflush, free, retirer","fflush, retirer de la liste, close, free","free, close, fflush","retirer, free, fflush, close"],1,"On vide tant que fd est ouvert, on retire la fiche avant de la libérer (sinon mini_exit la parcourrait), puis close et mini_free."],
+    ["tp","Mode 'b', fichier abcdefghij : on lit 4 octets puis on écrit ZZ, sans la correction de l'exercice 32. Résultat ?",["abcdZZghij","abcdefghijZZ","ZZcdefghij","abZZefghij"],1,"mini_fread a lu les 10 octets d'avance : le noyau est à l'octet 10. Il faut reculer de lus - ind_read avec lseek."],
+    ["tp","Ce que retourne sbrk(0) :",["NULL","L'adresse de la fin actuelle du tas, sans rien réserver","0","(void *)-1"],1,"Pratique pour observer le tas (exercice 2)."]
   ];
-  const names = {all:"Tout", man:"man", ch1:"Ch.1", ch2:"Ch.2", ch3:"Ch.3", ch4:"Ch.4", ch5:"Ch.5", ch6:"Ch.6", ch7:"Ch.7", ch8:"Ch.8", ch9:"Ch.9"};
+  
+  const names = {all:"Tout", man:"man", ch1:"Ch.1", ch2:"Ch.2", ch3:"Ch.3", ch4:"Ch.4", ch5:"Ch.5", ch6:"Ch.6", ch7:"Ch.7", ch8:"Ch.8", tp:"TP 1"};
   const EXAM_N = 20, EXAM_MIN = 20;
   let filter = "all", order = Q.map((_, i) => i), answers = {};
   let mode = "train", examSet = [], examAns = {}, corrected = false, timerId = null, endAt = 0;
@@ -1725,8 +2867,8 @@ if (WIFEXITED(status)) printf("code %d\n", WEXITSTATUS(status));</code></pre></d
 
 /* ---------- Pages (navigation par #ancre) ---------- */
 (function () {
-  const ids = ["accueil","man","ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","memo","pieges","quiz"];
-  const titles = {accueil:"Accueil et plan", man:"Savoir utiliser man", ch1:"Appels système, erreurs", ch2:"stat, droits, ls -lR", ch3:"Système de fichiers", ch4:"open, read, write", ch5:"Verrous et mmap", ch6:"fork et wait", ch7:"Orphelins, zombies, exec", ch8:"Mini-shell et dup2", ch9:"TP Mini-GLIBC", memo:"Antisèche", pieges:"Pièges classiques", quiz:"QCM"};
+  const ids = ["accueil","tp-jourj","tp-mem","tp-str","tp-io","tp-readme","man","ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","memo","pieges","quiz"];
+  const titles = {accueil:"Accueil et plan", man:"Savoir utiliser man", ch1:"Appels système, erreurs", ch2:"stat, droits, ls -lR", ch3:"Système de fichiers", ch4:"open, read, write", ch5:"Verrous et mmap", ch6:"fork et wait", ch7:"Orphelins, zombies, exec", ch8:"Mini-shell et dup2", "tp-jourj":"Checklist du jour J", "tp-mem":"TP 1 · Mémoire", "tp-str":"TP 1 · Affichage et chaînes", "tp-io":"TP 1 · Fichiers", "tp-readme":"TP 1 · Réponses du README", memo:"Antisèche", pieges:"Pièges classiques", quiz:"QCM"};
   // chaque section devient une page avec ses boutons précédent / suivant
   ids.forEach((id, k) => {
     let el = document.getElementById(id);
