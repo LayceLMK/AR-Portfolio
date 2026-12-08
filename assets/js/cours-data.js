@@ -38,12 +38,12 @@ window.COURS_DATA = {
             ]
         },
         {
-            id: "archi",
-            nom: "Architecture & Assembleur",
-            icone: "bx-chip",
-            examen: "2026-11-27",
+            id: "python",
+            nom: "Python",
+            icone: "bx-code-alt",
+            examen: "2026-12-15",
             ressources: [
-                { titre: "Révisions Archi & Assembleur — UAL, décodage d'adresses, assembleur x86, annale et examen blanc", url: "revisions/archi-assembleur.html", type: "interactif", date: "2026-11-22" }
+                { titre: "Révisions Python — 19 leçons, exercices de TD corrigés, 286 questions de QCM en anglais et examens blancs à points négatifs", url: "revisions/python.html", type: "interactif", date: "2026-12-08" }
             ]
         }
     ]
